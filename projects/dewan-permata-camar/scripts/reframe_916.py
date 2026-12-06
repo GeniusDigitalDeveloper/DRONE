@@ -33,6 +33,8 @@ def hall_box(img):
 
 out = {}
 FIXED = {"s01": 960}  # sunrise + centred logo
+# manual nudges after visual review: s10 close facade -> keep the entrance porch in frame
+OFFSET = {"s09": -60, "s10": -380}
 for s in edl["shots"]:
     p = f"assets/footage/{s['id']}_{s['clip']}.mp4"
     L = s["end"] - s["start"]; track = []
@@ -52,7 +54,7 @@ for s in edl["shots"]:
     # smooth
     arr = np.array([p_["x"] for p_ in track], float)
     if len(arr) > 2: arr = np.convolve(np.pad(arr, 1, mode="edge"), [0.25, 0.5, 0.25], "valid")
-    for p_, v in zip(track, arr): p_["x"] = int(round(v))
+    for p_, v in zip(track, arr): p_["x"] = int(round(min(max(v + OFFSET.get(s["id"], 0), CW / 2), W - CW / 2)))
     fits = [p_["fits"] for p_ in track if p_["fits"] is not None]
     out[s["id"]] = {"clip": s["clip"], "start": s["start"], "track": track,
                     "hallFitsAll": all(fits) if fits else None, "hallDetected": len(fits)}
