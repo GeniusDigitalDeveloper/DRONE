@@ -1,0 +1,11 @@
+# raw & heavy media (regenerate with scripts)
+footage/raw/
+**/footage/raw/
+**/assets/footage/
+**/renders/
+**/.media/
+**/.hyperframes/
+**/snapshots/
+node_modules/
+*.MP4
+*.mov
