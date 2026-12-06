@@ -1,0 +1,23 @@
+{
+  "fps": 30,
+  "handle": 0.6,
+  "music": {"src": "assets/music/achilles-kevin-macleod.mp3", "title": "Achilles", "artist": "Kevin MacLeod (incompetech.com)", "license": "CC BY 4.0"},
+  "shots": [
+    {"id": "s01", "clip": "0038", "start": 0.00,  "end": 3.54,  "in": 4.2,  "rate": 0.8, "act": "pagi",       "role": "hook: matahari terbit (shot paling cantik) + logo"},
+    {"id": "s02", "clip": "0040", "start": 3.54,  "end": 8.04,  "in": 0.3,  "rate": 1.0, "act": "pagi",       "role": "hook bangunan: orbit dewan cahaya pagi + tajuk"},
+    {"id": "s03", "clip": "0035", "start": 8.04,  "end": 11.24, "in": 2.0,  "rate": 1.0, "act": "pagi",       "role": "establishing wide kampung, dewan di tengah"},
+    {"id": "s04", "clip": "0036", "start": 11.24, "end": 14.45, "in": 6.4,  "rate": 1.0, "act": "pagi",       "role": "approach top-down ke dewan"},
+    {"id": "s05", "clip": "0037", "start": 14.45, "end": 17.23, "in": 6.8,  "rate": 1.0, "act": "pagi",       "role": "turun ke bumbung"},
+    {"id": "s06", "clip": "0050", "start": 17.23, "end": 21.41, "in": 0.5,  "rate": 1.0, "act": "tengah hari", "role": "establishing pantai Kuantan"},
+    {"id": "s07", "clip": "0049", "start": 21.41, "end": 25.64, "in": 0.3,  "rate": 1.0, "act": "tengah hari", "role": "orbit dewan, kereta penuh (aktiviti)"},
+    {"id": "s08", "clip": "0053", "start": 25.64, "end": 27.23, "in": 0.0,  "rate": 1.0, "act": "tengah hari", "role": "terbang dari laut ke dewan (build sebelum drop)"},
+    {"id": "s09", "clip": "0051", "start": 27.23, "end": 31.45, "in": 9.8,  "rate": 1.0, "act": "tengah hari", "role": "DROP: reveal dari pokok kelapa ke dewan"},
+    {"id": "s10", "clip": "0052", "start": 31.45, "end": 35.66, "in": 12.6, "rate": 1.0, "act": "tengah hari", "role": "fasad depan dewan, rendah"},
+    {"id": "s11", "clip": "0053", "start": 35.66, "end": 37.77, "in": 7.0,  "rate": 1.0, "act": "tengah hari", "role": "top-down bumbung"},
+    {"id": "s12", "clip": "0056", "start": 37.77, "end": 40.40, "in": 7.2,  "rate": 1.0, "act": "tengah hari", "role": "low pass atas bumbung"},
+    {"id": "s13", "clip": "0071", "start": 40.40, "end": 42.51, "in": 7.4,  "rate": 1.0, "act": "petang",     "role": "top-down berputar"},
+    {"id": "s14", "clip": "0068", "start": 42.51, "end": 44.60, "in": 0.5,  "rate": 1.0, "act": "petang",     "role": "approach, nama di bumbung kelihatan"},
+    {"id": "s15", "clip": "0067", "start": 44.60, "end": 50.41, "in": 7.0,  "rate": 1.0, "act": "petang",     "role": "REVEAL PALING KUAT: push-in ke tulisan DEWAN PERMATA CAMAR (puncak muzik)"},
+    {"id": "s16", "clip": "0064", "start": 50.41, "end": 60.90, "in": 13.0, "rate": 1.0, "act": "petang",     "role": "outro: pull-back tenang ke laut & bukit + logo"}
+  ]
+}

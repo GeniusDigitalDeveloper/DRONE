@@ -1,0 +1,19 @@
+{
+  "_note": "Pembetulan neutral per shot (exposure, WB, langit, shadow). Diaplikasi dengan scripts/apply_grades.sh melalui npx hyperframes media-treatment.",
+  "v01": {"adjust": {"highlights": -0.15, "shadows": 0.2, "vibrance": 0.0}},
+  "v02": {"adjust": {"exposure": 0.12, "contrast": 0.08, "blacks": -0.08, "shadows": 0.12, "highlights": -0.1, "temperature": -0.04, "vibrance": 0.05}},
+  "v03": {"adjust": {"exposure": 0.14, "contrast": 0.1, "blacks": -0.1, "shadows": 0.12, "highlights": -0.1, "temperature": -0.03, "vibrance": 0.06}},
+  "v04": {"adjust": {"exposure": 0.16, "contrast": 0.08, "blacks": -0.08, "shadows": 0.12, "highlights": -0.1, "temperature": -0.04, "vibrance": 0.05}},
+  "v05": {"adjust": {"exposure": 0.16, "contrast": 0.08, "blacks": -0.06, "shadows": 0.12, "highlights": -0.1, "temperature": -0.05, "vibrance": 0.04}},
+  "v06": {"adjust": {"exposure": -0.06, "shadows": 0.12, "highlights": -0.22, "temperature": 0.06, "vibrance": 0.0}},
+  "v07": {"adjust": {"exposure": 0.0, "shadows": 0.14, "highlights": -0.2, "temperature": 0.03}},
+  "v08": {"adjust": {"exposure": -0.03, "shadows": 0.12, "highlights": -0.2, "temperature": 0.02}},
+  "v09": {"adjust": {"exposure": 0.03, "shadows": 0.14, "highlights": -0.2, "temperature": 0.0}},
+  "v10": {"adjust": {"exposure": 0.0, "shadows": 0.12, "highlights": -0.2, "temperature": 0.0, "saturation": -0.03}},
+  "v11": {"adjust": {"exposure": -0.03, "shadows": 0.1, "highlights": -0.2, "temperature": -0.02, "saturation": -0.05}},
+  "v12": {"adjust": {"exposure": -0.02, "shadows": 0.1, "highlights": -0.15, "temperature": -0.03, "saturation": -0.1}},
+  "v13": {"adjust": {"exposure": 0.18, "contrast": 0.06, "shadows": 0.15, "highlights": -0.1, "temperature": -0.03, "vibrance": 0.04}},
+  "v14": {"adjust": {"exposure": 0.17, "contrast": 0.06, "shadows": 0.15, "highlights": -0.1, "temperature": 0.0, "vibrance": 0.06}},
+  "v15": {"adjust": {"exposure": 0.16, "contrast": 0.06, "shadows": 0.15, "highlights": -0.1, "temperature": -0.02, "vibrance": 0.05}},
+  "v16": {"adjust": {"exposure": 0.24, "contrast": 0.06, "shadows": 0.16, "highlights": -0.12, "temperature": 0.0, "vibrance": 0.06}}
+}

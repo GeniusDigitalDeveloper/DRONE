@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #il-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    #il-scrim {
+      position: absolute; inset: 0; opacity: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(20, 6, 34, 0.45) 0%, rgba(20, 6, 34, 0.15) 32%, rgba(0, 0, 0, 0) 60%);
+    }
+    #il-glow {
+      position: absolute; opacity: 0; width: 760px; height: 760px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(190, 110, 255, 0.55) 0%, rgba(150, 60, 220, 0.25) 38%, rgba(120, 40, 200, 0) 68%);
+    }
+    #il-badge {
+      position: relative; width: 460px; height: 460px; border-radius: 50%; overflow: hidden;
+      box-shadow: 0 24px 80px rgba(30, 0, 60, 0.45);
+    }
+    #il-logo { position: absolute; inset: 0; width: 460px; height: 460px; }
+    #il-shine {
+      position: absolute; top: -20%; left: 0; width: 38%; height: 140%;
+      background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0) 100%);
+    }
+  </style>
+  <div id="root" data-composition-id="intro-logo" data-width="1920" data-height="1080">
+    <div id="il-stage" class="clip" data-start="0" data-duration="3.70" data-layout-allow-overflow>
+      <div id="il-scrim"></div>
+      <div id="il-glow"></div>
+      <div id="il-badge">
+        <img id="il-logo" src="assets/logo/pcm-logo-720.png" alt="Logo Permata Cahaya Makmur Sdn. Bhd." />
+        <div id="il-shine"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#il-scrim", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "sine.out" }, 0.1);
+    tl.fromTo("#il-glow", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1.05, duration: 1.4, ease: "power2.out" }, 0.35);
+    tl.fromTo(
+      "#il-badge",
+      { opacity: 0, scale: 0.72, rotation: -8, filter: "blur(14px)" },
+      { opacity: 1, scale: 1, rotation: 0, filter: "blur(0px)", duration: 1.2, ease: "power3.out" },
+      0.35,
+    );
+    tl.fromTo("#il-shine", { xPercent: -160 }, { xPercent: 330, duration: 0.9, ease: "power2.inOut" }, 1.45);
+    tl.to("#il-glow", { scale: 1.15, opacity: 0.6, duration: 1.2, ease: "sine.inOut" }, 1.75);
+    // keluar lembut ketika slide ke shot dewan (3.24 - 3.84)
+    tl.to("#il-badge", { opacity: 0, scale: 1.08, filter: "blur(8px)", duration: 0.55, ease: "power2.in" }, 2.95);
+    tl.to(["#il-glow", "#il-scrim"], { opacity: 0, duration: 0.55, ease: "power2.in" }, 2.95);
+    window.__timelines["intro-logo"] = tl;
+  </script>
+</template>

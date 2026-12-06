@@ -27,7 +27,7 @@ Semua alat percuma. Ikut urutan; setiap langkah ada skill sendiri.
 6. **Transisi**: cut biasa ialah lalai. Slide/whip hanya bila arah gerakan drone sepadan antara dua shot.
 7. **Warna natural**: elak saturasi berlebihan dan teal-orange pekat melainkan diminta.
 8. **Preview dulu, render final kemudian.** Tunjuk draf (resolusi rendah + watermark PREVIEW) dan tunggu kelulusan.
-9. **Selamat 9:16**: subjek utama dalam zon tengah 56% lebar (1080/1920) supaya tidak terpotong bila crop.
+9. **Selamat 9:16**: crop 9:16 dari 1920×1080 hanya 608 px lebar (1080×9/16 = 31.6% lebar). Pastikan subjek utama dalam tetingkap itu; jika subjek di tepi, gerakkan crop per shot (reframe track) dan jangan crop teks 16:9 — susun semula teks untuk 9:16.
 
 ## Struktur projek cadangan
 

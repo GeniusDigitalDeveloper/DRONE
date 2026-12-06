@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #tt-wrap { position: absolute; inset: 0; }
+    #tt-scrim {
+      position: absolute; opacity: 0; left: 0; right: 0; bottom: 0; height: 520px;
+      background: linear-gradient(to top, rgba(10, 4, 20, 0.62) 0%, rgba(10, 4, 20, 0.32) 45%, rgba(10, 4, 20, 0) 100%);
+    }
+    #tt-block {
+      position: absolute; left: 0; right: 0; bottom: 150px;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      font-family: "Montserrat", sans-serif; color: #fff;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+    }
+    #tt-bar { width: 120px; height: 5px; border-radius: 3px; background: linear-gradient(90deg, #8e2de2, #c86dff); margin-bottom: 26px; }
+    #tt-1 { font-size: 66px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.05; }
+    #tt-2 { margin-top: 14px; font-size: 40px; font-weight: 600; letter-spacing: 0.08em; color: #ecd6ff; }
+    #tt-3 { margin-top: 18px; font-size: 28px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: rgba(255, 255, 255, 0.88); }
+  </style>
+  <div id="root" data-composition-id="title" data-width="1920" data-height="1080">
+    <div id="tt-wrap" class="clip" data-start="0" data-duration="4.50">
+      <div id="tt-scrim"></div>
+      <div id="tt-block">
+        <div id="tt-bar"></div>
+        <div id="tt-1">PERMATA CAHAYA MAKMUR</div>
+        <div id="tt-2">(<span id="tt-2-text">DEWAN PERMATA CAMAR</span>)</div>
+        <div id="tt-3">Kuantan, Pahang</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#tt-scrim", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "sine.out" }, 0.2);
+    tl.fromTo("#tt-bar", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.7, ease: "power3.out" }, 0.45);
+    // slide-in lembut dari kiri, berperingkat
+    tl.fromTo("#tt-1", { x: -70, opacity: 0 }, { x: 0, opacity: 1, duration: 1.0, ease: "power3.out" }, 0.55);
+    tl.fromTo("#tt-2", { x: -70, opacity: 0 }, { x: 0, opacity: 1, duration: 1.0, ease: "power3.out" }, 0.75);
+    tl.fromTo("#tt-3", { x: -70, opacity: 0 }, { x: 0, opacity: 1, duration: 1.0, ease: "power3.out" }, 0.95);
+    // fade out
+    tl.to("#tt-block", { opacity: 0, y: -12, duration: 0.7, ease: "power2.in" }, 3.55);
+    tl.to("#tt-scrim", { opacity: 0, duration: 0.7, ease: "power2.in" }, 3.65);
+    window.__timelines["title"] = tl;
+  </script>
+</template>

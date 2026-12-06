@@ -42,7 +42,7 @@ description: Susun cerita video drone - kenal jenis shot (reveal, orbit, top-dow
 
 ## Selamat 9:16
 
-Bila nak crop ke vertical, subjek mesti dalam lajur tengah 1080/1920 = 56% lebar. Untuk shot yang subjeknya di tepi, simpan nilai `object-position` / keyframe reframe per shot.
+Crop 9:16 dari 1920×1080 = tetingkap 608×1080 (31.6% lebar). Subjek mesti dalam tetingkap itu. Untuk shot yang subjeknya di tepi atau bergerak, kesan kedudukan subjek (cth. warna bumbung) setiap 0.5 s dan simpan track x crop per shot; untuk close-up yang subjeknya lebih lebar dari 608 px, pusatkan pada butiran paling penting (nama bangunan, pintu masuk).
 
 ## Templat genre
 
