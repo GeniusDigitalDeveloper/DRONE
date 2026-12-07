@@ -93,7 +93,13 @@ def shot(i, s):
     tin, tout = s.get("trans_in"), s.get("trans_out")
     base = [f"trim=duration={S + 0.1:.3f}", "setpts=PTS-STARTPTS", f"setpts='({expr})/TB'",
             f"fps={FPS}", f"trim=duration={D:.4f}", "setpts=PTS-STARTPTS",
-            f"scale={W}:{H}:flags=lanczos", grade(v), "format=yuv420p"]
+            f"scale={W}:{H}:flags=lanczos+accurate_rnd+full_chroma_int"]
+    if not FAST:   # final: buang noise ringan, kemudian tajamkan (tanpa halo)
+        base.append("hqdn3d=1.2:1.2:2.5:2.5")
+    base.append(grade(v))
+    if not FAST:
+        base.append("cas=strength=0.6")
+    base.append("format=yuv420p")
     g = [f"[0:v]{','.join(base)}[b]"]
     hi = "fps=200"
     blur = "tmix=frames=8"
@@ -119,7 +125,7 @@ def shot(i, s):
     run(["ffmpeg", "-y", "-ss", str(s["in"]), "-t", f"{S + 0.6:.3f}", "-i", src, "-an",
          "-filter_complex", ";".join(g), "-map", "[v]", "-frames:v", str(round(D * FPS)),
          "-c:v", "libx264", "-preset", "veryfast" if FAST else "slow",
-         "-crf", "22" if FAST else "14", "-r", str(FPS), out])
+         "-crf", "22" if FAST else "8", "-r", str(FPS), out])
     return out
 
 
@@ -169,7 +175,10 @@ def main():
     final = os.path.join(ROOT, "renders", name)
     run(["ffmpeg", "-y", *inputs, "-filter_complex", vf + ";" + ";".join(af),
          "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast" if FAST else "slow",
-         "-crf", "23" if FAST else "16", "-profile:v", "high", "-pix_fmt", "yuv420p",
+         "-crf", "23" if FAST else "17", "-profile:v", "high", "-pix_fmt", "yuv420p",
+         *([] if FAST else ["-tune", "film", "-x264-params", "aq-mode=3:aq-strength=0.9",
+                            "-maxrate", "24M" if MODE == "final" else "60M",
+                            "-bufsize", "48M" if MODE == "final" else "120M"]),
          "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
          "-r", str(FPS), "-c:a", "aac", "-b:a", "320k", "-ar", "48000",
          "-t", str(total), "-movflags", "+faststart", final])
