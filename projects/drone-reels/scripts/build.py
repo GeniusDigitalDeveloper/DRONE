@@ -137,18 +137,27 @@ def main():
     m = EDL["music"]
     wh = os.path.join(ROOT, EDL["sfx"]["whoosh"])
     cuts = [s["start"] for s in EDL["shots"] if s.get("trans_in")]
-    inputs = ["-i", video, "-ss", str(m["in"]), "-t", str(total), "-i", os.path.join(ROOT, m["file"])]
+    # 1) campur muzik + whoosh (tanpa normalisasi dinamik supaya build-up lagu kekal)
+    ain = ["-ss", str(m["in"]), "-t", str(total), "-i", os.path.join(ROOT, m["file"])]
     for _ in cuts:
-        inputs += ["-i", wh]
-    af = [f"[1:a]afade=t=in:d=0.3,afade=t=out:st={total - m['fade_out']}:d={m['fade_out']}[mus]"]
+        ain += ["-i", wh]
+    af = [f"[0:a]afade=t=in:d={m['fade_in']},afade=t=out:st={total - m['fade_out']}:d={m['fade_out']}[mus]"]
     mix = ["[mus]"]
     for k, t in enumerate(cuts):
         d = int(max(0, t - 0.3) * 1000)
-        af.append(f"[{k + 2}:a]volume={EDL['sfx']['whoosh_gain']}dB,adelay={d}|{d}[w{k}]")
+        af.append(f"[{k + 1}:a]volume={EDL['sfx']['whoosh_gain']}dB,adelay={d}|{d}[w{k}]")
         mix.append(f"[w{k}]")
-    af.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,"
-              "aresample=48000,alimiter=limit=0.85:level=false[a]")
-    vf = f"[0:v]fade=t=out:st={total - 1.5}:d=1.5"
+    af.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0,aresample=48000[a]")
+    mixwav = os.path.join(OUT, "mix.wav")
+    run(["ffmpeg", "-y", *ain, "-filter_complex", ";".join(af), "-map", "[a]", "-t", str(total), mixwav])
+    # 2) ukur loudness, 3) satu gain tetap ke -14 LUFS + limiter puncak -1.5 dBTP
+    r = run(["ffmpeg", "-i", mixwav, "-af", "ebur128=peak=true", "-f", "null", "-"])
+    I = float([l for l in r.stderr.splitlines() if l.strip().startswith("I:")][-1].split()[1])
+    gain = -14.0 - I
+    print(f"loudness campuran {I:.1f} LUFS -> gain {gain:+.1f} dB", flush=True)
+    inputs = ["-i", video, "-i", mixwav]
+    af = [f"[1:a]volume={gain:.2f}dB,alimiter=limit=0.84:attack=2:release=60:level=false[a]"]
+    vf = f"[0:v]fade=t=out:st={total - 2.5}:d=2.5"
     if MODE == "preview":
         font = os.path.join(ROOT, "assets", "fonts", "Poppins-Bold.ttf")
         vf += (f",drawtext=fontfile={font}:text='PREVIEW':fontcolor=0x4FC3F7@0.55:"

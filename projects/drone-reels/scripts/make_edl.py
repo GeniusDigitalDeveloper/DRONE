@@ -4,11 +4,12 @@
 - rumah wajib dalam setiap shot; laut (0092, 0093) dan 0091 (screenshot ustaz) dibuang
 - setiap klip dipakai SEKALI sahaja, tiada ulangan
 - transition licin pada setiap sambungan; tempoh ikut footage (tak dipaksa 1 minit)
-Muzik "Convergence" (Scott Buckley, CC BY 4.0): bahagian akhir lagu, tamat semula jadi.
+Muzik "Convergence" (Scott Buckley, CC BY 4.0): mula di bahagian lembut (53.85 s) dengan fade-in,
+naik perlahan ke rancak, fade-out 4 s di hujung.
 """
 import json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SONG_END = 216.03          # lagu habis (hentakan akhir 214.2 s + ekor)
+MUSIC_IN = 53.85          # awal bahagian lembut lagu (selepas 53.9 s), naik perlahan ke rancak
 HI, R_IN, R_OUT = 2.0, 0.8, 0.6   # speed ramp: laju 2x di tepi transition
 # (klip, in, out sumber, transition KE shot seterusnya, keterangan)
 clips = [
@@ -26,7 +27,7 @@ def dur(i, S, lo):
     return (S - HI * (R_IN / 2 * a + R_OUT / 2 * b)) / lo + R_IN / 2 * a + R_OUT / 2 * b
 nom = [dur(i, c[2] - c[1], 1.0) for i, c in enumerate(clips)]
 total = round(sum(nom) * 2) / 2
-music_in = round(SONG_END - total, 3)
+music_in = MUSIC_IN
 beats = [b - music_in for b in json.load(open(os.path.join(
     ROOT, "assets/music/convergence-scott-buckley.beats.json")))["beatTimes"] if b >= music_in - 0.01]
 cuts, acc = [0.0], 0.0
@@ -48,7 +49,7 @@ for i, (clip, a0, a1, tr, desc) in enumerate(clips):
                   "trans_in": clips[i - 1][3] if i else None, "trans_out": tr, "desc": desc})
 edl = {"duration": total, "fps": 50, "size": [1080, 1920], "bpm": 120, "transition_half": 0.25,
        "music": {"file": "assets/music/convergence-scott-buckley.mp3", "title": "Convergence",
-                 "artist": "Scott Buckley", "license": "CC BY 4.0", "in": music_in, "fade_out": 1.5},
+                 "artist": "Scott Buckley", "license": "CC BY 4.0", "in": music_in, "fade_in": 1.5, "fade_out": 4.0},
        "sfx": {"whoosh": "assets/sfx/whoosh-short.mp3", "whoosh_gain": -8}, "shots": shots}
 json.dump(edl, open(os.path.join(ROOT, "edl.json"), "w"), indent=1, ensure_ascii=False)
 print("jumlah", total, "s, muzik dari", music_in)

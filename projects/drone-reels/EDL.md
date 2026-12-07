@@ -5,7 +5,7 @@
 - **Setiap klip dipakai sekali sahaja**, tiada ulangan.
 - Speed ramp: laju 2x masuk/keluar setiap transition, ~1x di tengah.
 - Transition 0.5 s pada setiap sambungan, cut atas beat, whoosh halus.
-- Muzik: "Convergence" — Scott Buckley (CC BY 4.0), lagu 161.0 s → tamat; lagu habis semula jadi di hujung video.
+- Muzik: "Convergence" — Scott Buckley (CC BY 4.0). Mula di bahagian lembut lagu (53.85 s) + fade-in 1.5 s, naik perlahan ke rancak, **fade-out 4 s** di hujung. Kelantangan: satu gain tetap ke -14 LUFS (build-up lagu tidak diratakan), puncak -1.5 dBTP.
 - Tiada teks dalam video (watermark PREVIEW hanya dalam preview).
 
 | # | Masa (s) | Klip @ mula | Apa berlaku | Transition ke shot seterusnya |
