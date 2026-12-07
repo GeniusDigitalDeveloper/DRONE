@@ -68,6 +68,9 @@ def shot(i, s):
     f = [f"trim=duration={S + 0.1:.3f}", "setpts=PTS-STARTPTS",
          f"setpts=({timemap(s1, s2, D)})/TB", f"fps={FPS}",
          f"trim=duration={D}", "setpts=PTS-STARTPTS"]
+    if s.get("interp"):   # slow-mo < 0.83x: jana frame tengah (optical flow) dahulu
+        f = [f"scale={zw}:{zh}:flags=lanczos",
+             "minterpolate=fps=120:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"] + f
     if s.get("cx") is not None:   # klip landskap 16:9 -> crop 9:16
         cx = s["cx"]
         xexpr = f"(iw*({cx[0]}+({cx[1]}-{cx[0]})*t/{D})-ih*9/32)" if isinstance(cx, list) \
@@ -95,7 +98,7 @@ def shot(i, s):
         f.append(f"dblur=angle=0:radius={r}:enable='{'+'.join(en)}'")
     f.append("format=yuv420p")
     out = os.path.join(OUT, f"s{i:02d}.mp4")
-    run(["ffmpeg", "-y", "-ss", str(s["in"]), "-i", src, "-an", "-vf", ",".join(f),
+    run(["ffmpeg", "-y", "-ss", str(s["in"]), "-t", f"{S + 0.6:.3f}", "-i", src, "-an", "-vf", ",".join(f),
          "-c:v", "libx264", "-preset", "veryfast" if MODE == "preview" else "slow",
          "-crf", "23" if MODE == "preview" else "14", "-r", str(FPS), out])
     return out
