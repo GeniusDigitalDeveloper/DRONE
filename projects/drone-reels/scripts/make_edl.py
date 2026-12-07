@@ -1,50 +1,56 @@
 #!/usr/bin/env python3
-"""Tulis edl.json: pelan shot v2 — rumah wajib dalam SETIAP shot.
-
-Muzik: "Convergence" (Scott Buckley, CC BY 4.0), 120 BPM; video = lagu 156.03 s -> 216.03 s
-(lagu tamat secara semula jadi di hujung video). Masa cut di-snap ke beat sebenar.
+"""Tulis edl.json v3 — permintaan ustaz:
+- video menegak (TikTok) sahaja: klip 0081 (melintang) dibuang
+- rumah wajib dalam setiap shot; laut (0092, 0093) dan 0091 (screenshot ustaz) dibuang
+- setiap klip dipakai SEKALI sahaja, tiada ulangan
+- transition licin pada setiap sambungan; tempoh ikut footage (tak dipaksa 1 minit)
+Muzik "Convergence" (Scott Buckley, CC BY 4.0): bahagian akhir lagu, tamat semula jadi.
 """
 import json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MUSIC_IN = 156.03
-beats = [b - MUSIC_IN for b in json.load(open(os.path.join(
-    ROOT, "assets/music/convergence-scott-buckley.beats.json")))["beatTimes"]
-         if MUSIC_IN - 0.01 <= b <= MUSIC_IN + 61]
-snap = lambda t: 0.0 if t == 0 else (60.0 if t >= 60 else round(min(beats, key=lambda b: abs(b - t)), 2))
-L = "0081_video.mp4"
-# (mula, tamat, klip, in, kelajuan, cx crop 16:9, keterangan, ekstra)
-shots = [
- (0.0, 2.0, "0095_ms.MP4", 0.0, [2.0, 1.0], None, "HOOK: spiral top-down atas rumah (speed ramp)", {"whip_out": True}),
- (2.0, 5.5, L, 3.4, 1.0, [0.48, 0.60], "Naik dari depan rumah, lepasi bumbung, langit senja + kelapa", {"whip_in": True}),
- (5.5, 7.5, "0089_ms.MP4", 0.0, 1.6, None, "Bird's eye condong, rumah di tengah, taman perumahan di belakang", {}),
- (7.5, 9.5, "0094_ms.MP4", 0.0, 1.6, None, "Top-down turun ke arah rumah", {}),
- (9.5, 11.5, "0096_ms.MP4", 0.0, 1.8, None, "Gerak sisi: rumah + deretan bumbung solar", {}),
- (11.5, 14.0, "0091_ms.MP4", 4.5, [1.8, 1.0], None, "Top-down berpusing ke rumah (speed ramp)", {}),
- (14.0, 16.0, "0089_ms.MP4", 3.5, 1.75, None, "Bird's eye makin dekat ke rumah", {}),
- (16.0, 18.0, "0090_ms.MP4", 3.0, 1.6, None, "Menara lalu, rumah di tengah (top-down berpusing)", {}),
- (18.0, 20.5, "0095_ms.MP4", 3.2, 1.3, None, "Spiral: rumah dengan bumbung solar di belakang", {}),
- (20.5, 23.5, "0096_ms.MP4", 4.0, 1.2, None, "Undur & naik: rumah + taman perumahan", {"whip_out": True}),
- (23.5, 26.0, "0089_ms.MP4", 7.0, 1.8, None, "Bird's eye ke depan atas rumah", {"whip_in": True}),
- (26.0, 28.0, "0094_ms.MP4", 3.4, 1.5, None, "Top-down rapat ke bumbung rumah", {}),
- (28.0, 30.0, "0090_ms.MP4", 6.4, 1.5, None, "Top-down berpusing atas rumah", {}),
- (30.0, 32.0, "0091_ms.MP4", 9.9, 0.9, None, "Top-down: rumah + kebun di sebelah", {"whip_out": True}),
- (32.0, 34.5, "0089_ms.MP4", 11.5, [2.0, 1.2], None, "Approach: menara depan, rumah di tengah (speed ramp)", {"whip_in": True}),
- (34.5, 36.5, "0090_ms.MP4", 9.4, 1.25, None, "Top-down rumah, jalan & pokok kelapa", {}),
- (36.5, 38.5, "0095_ms.MP4", 6.5, 1.4, None, "Spiral akhir: rumah + taman perumahan", {}),
- (38.5, 40.5, "0094_ms.MP4", 6.4, 0.95, None, "Top-down rumah (perlahan)", {"whip_out": True}),
- (40.5, 45.0, "0096_ms.MP4", 7.6, [1.3, 0.83], None, "HERO: naik tinggi, rumah + taman + hutan + bukit (speed ramp)", {"whip_in": True}),
- (45.0, 47.5, "0089_ms.MP4", 15.5, 0.84, None, "Slow-mo: rumah di tengah, menara di depan", {}),
- (47.5, 50.0, "0094_ms.MP4", 8.3, 0.83, None, "Slow-mo top-down bumbung rumah", {}),
- (50.0, 60.0, "0096_ms.MP4", 12.4, 0.52, None, "OUTRO: rumah kecil di tengah pemandangan luas & bukit, fade ke hitam", {"interp": True}),
+SONG_END = 216.03          # lagu habis (hentakan akhir 214.2 s + ekor)
+HI, R_IN, R_OUT = 2.0, 0.8, 0.6   # speed ramp: laju 2x di tepi transition
+# (klip, in, out sumber, transition KE shot seterusnya, keterangan)
+clips = [
+ ("0090_ms.MP4", 0.5, 11.85, "spin", "HOOK: menara merah-putih dari atas, berpusing; rumah di atas frame lalu ke tengah"),
+ ("0089_ms.MP4", 0.0, 18.2, "zoom", "Bird's eye condong: turun ke arah rumah, taman perumahan & menara di sekeliling"),
+ ("0095_ms.MP4", 4.0, 9.25, "spinl", "Spiral dari atas: rumah + deretan bumbung solar"),
+ ("0094_ms.MP4", 4.5, 10.4, "whip", "Turun rapat ke bumbung rumah (top-down)"),
+ ("0096_ms.MP4", 0.0, 17.55, None, "OUTRO: undur & naik tinggi — rumah di tengah taman, hutan & bukit"),
 ]
-out = []
-for t0, t1, c, i, sp, cx, desc, ex in shots:
-    d = {"start": snap(t0), "end": snap(t1), "clip": c, "in": i, "speed": sp, "desc": desc}
-    if cx is not None: d["cx"] = cx
-    d.update(ex); out.append(d)
-edl = {"duration": 60.0, "fps": 50, "size": [1080, 1920], "bpm": 120,
- "music": {"file": "assets/music/convergence-scott-buckley.mp3", "title": "Convergence",
-           "artist": "Scott Buckley", "license": "CC BY 4.0", "in": MUSIC_IN, "fade_out": 2.0},
- "sfx": {"whoosh": "assets/sfx/whoosh-short.mp3", "whoosh_gain": -8}, "shots": out}
+n = len(clips)
+def ramps(i):
+    return (1, 1 if i < n - 1 else 0)   # semua ada ramp masuk (hook juga), ramp keluar kecuali akhir
+def dur(i, S, lo):
+    a, b = ramps(i)
+    return (S - HI * (R_IN / 2 * a + R_OUT / 2 * b)) / lo + R_IN / 2 * a + R_OUT / 2 * b
+nom = [dur(i, c[2] - c[1], 1.0) for i, c in enumerate(clips)]
+total = round(sum(nom) * 2) / 2
+music_in = round(SONG_END - total, 3)
+beats = [b - music_in for b in json.load(open(os.path.join(
+    ROOT, "assets/music/convergence-scott-buckley.beats.json")))["beatTimes"] if b >= music_in - 0.01]
+cuts, acc = [0.0], 0.0
+for d in nom[:-1]:
+    acc += d
+    cuts.append(round(min(beats, key=lambda b: abs(b - acc)), 3))
+cuts.append(total)
+shots = []
+for i, (clip, a0, a1, tr, desc) in enumerate(clips):
+    D, S = cuts[i + 1] - cuts[i], a1 - a0
+    ri, ro = ramps(i)
+    k_in, k_out = R_IN / 2 * ri + R_OUT / 2 * ro, R_IN / 2 * ri + R_OUT / 2 * ro
+    lo = (S - HI * k_in) / (D - k_out)
+    assert lo >= 0.83, (clip, lo)
+    keys = [(0, HI), (R_IN, lo)] if ri else [(0, lo)]
+    keys += [(D - R_OUT, lo), (D, HI)] if ro else [(D, lo)]
+    shots.append({"start": cuts[i], "end": cuts[i + 1], "clip": clip, "in": a0,
+                  "speed_keys": [[round(t, 4), round(v, 4)] for t, v in keys],
+                  "trans_in": clips[i - 1][3] if i else None, "trans_out": tr, "desc": desc})
+edl = {"duration": total, "fps": 50, "size": [1080, 1920], "bpm": 120, "transition_half": 0.25,
+       "music": {"file": "assets/music/convergence-scott-buckley.mp3", "title": "Convergence",
+                 "artist": "Scott Buckley", "license": "CC BY 4.0", "in": music_in, "fade_out": 1.5},
+       "sfx": {"whoosh": "assets/sfx/whoosh-short.mp3", "whoosh_gain": -8}, "shots": shots}
 json.dump(edl, open(os.path.join(ROOT, "edl.json"), "w"), indent=1, ensure_ascii=False)
-print(len(out), "shot:", " ".join(f"{s['start']}" for s in out))
+print("jumlah", total, "s, muzik dari", music_in)
+for s in shots:
+    print(f"  {s['start']:6.2f}-{s['end']:6.2f}  {s['clip']}  speed {s['speed_keys']}  -> {s['trans_out']}")

@@ -1,113 +1,132 @@
 #!/usr/bin/env python3
-"""Bina video drone 9:16 (1080x1920, 50 fps) dari footage/raw dengan ffmpeg.
+"""Bina video drone 9:16 dengan ffmpeg dari edl.json.
 
-  python3 scripts/build.py preview   # 540x960, watermark PREVIEW, pantas
-  python3 scripts/build.py final     # 1080x1920 H.264, tanpa teks
+  python3 scripts/build.py preview   # 540x960, watermark PREVIEW
+  python3 scripts/build.py final     # 1080x1920 (TikTok), tanpa teks
+  python3 scripts/build.py final4k   # 2160x3840, tanpa teks
 
-Semua shot, masa (ikut beat 110 BPM) dan kelajuan ada dalam edl.json.
+Setiap klip dipakai sekali. Transition (zoom / spin / whip) dibuat dengan transform
+per-frame pada 200 fps + tmix (motion blur sebenar), cut tepat atas beat.
 """
 import json, os, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "footage", "raw")
 MODE = sys.argv[1] if len(sys.argv) > 1 else "preview"
-W, H = (540, 960) if MODE == "preview" else (1080, 1920)
+W, H = {"preview": (540, 960), "final": (1080, 1920), "final4k": (2160, 3840)}[MODE]
 FPS = 50
 OUT = os.path.join(ROOT, "renders", MODE)
 os.makedirs(OUT, exist_ok=True)
 EDL = json.load(open(os.path.join(ROOT, "edl.json")))
-WHIP = 0.2          # tempoh separuh whip (s)
-ZOOM = 1.15         # ruang untuk geseran whip
+TH = EDL["transition_half"]      # separuh tempoh transition (s)
+FAST = MODE == "preview"
 
 
 def run(cmd):
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
-        sys.exit(r.stderr[-3000:])
+        sys.exit(" ".join(cmd)[:2000] + "\n" + r.stderr[-3000:])
     return r
 
 
 def measure(src, t):
-    """YLOW/YHIGH (persentil 10/90) pada satu frame -> parameter eq."""
     r = run(["ffmpeg", "-ss", str(t), "-i", src, "-frames:v", "1", "-vf",
-             "scale=640:-2,format=yuv420p,signalstats,metadata=print:file=-",
-             "-f", "null", "-"])
+             "scale=640:-2,format=yuv420p,signalstats,metadata=print:file=-", "-f", "null", "-"])
     v = {}
     for line in r.stdout.splitlines():
-        for k in ("YLOW", "YHIGH", "YAVG"):
+        for k in ("YLOW", "YHIGH"):
             if f"signalstats.{k}=" in line:
                 v[k] = float(line.split("=")[1])
     return v
 
 
 def grade(v):
-    # regang kontras: persentil 10 -> 32, persentil 90 -> 202 (had 1.25x)
     c = min(1.25, (202 - 32) / max(1, v["YHIGH"] - v["YLOW"]))
-    mid_in = (v["YHIGH"] + v["YLOW"]) / 2
-    b = (117 - 128 - (mid_in - 128) * c) / 255
+    b = (117 - 128 - ((v["YHIGH"] + v["YLOW"]) / 2 - 128) * c) / 255
     return f"eq=contrast={c:.3f}:brightness={b:.3f}:saturation=1.12,vibrance=0.15"
 
 
-def timemap(s1, s2, D):
-    """setpts: masa sumber T -> masa output, kelajuan linear s1->s2."""
-    if abs(s2 - s1) < 1e-6:
-        return f"T/{s1}"
-    a = (s2 - s1) / D
-    return f"(-{s1}+sqrt({s1*s1}+2*({a})*T))/({a})"
+def timemap(keys):
+    """keys: [(t_out, speed), ...] linear antara titik. Pulang ungkapan masa-output(T sumber)."""
+    S = [0.0]
+    for (t0, v0), (t1, v1) in zip(keys, keys[1:]):
+        S.append(S[-1] + (v0 + v1) / 2 * (t1 - t0))
+    expr = None
+    for k in range(len(keys) - 2, -1, -1):
+        (t0, v0), (t1, v1) = keys[k], keys[k + 1]
+        a = (v1 - v0) / (t1 - t0)
+        dT = f"(T-{S[k]:.6f})"
+        seg = (f"({t0:.6f}+{dT}/{v0:.6f})" if abs(a) < 1e-9 else
+               f"({t0:.6f}+(-{v0:.6f}+sqrt(max(0,{v0 * v0:.6f}+2*({a:.6f})*{dT})))/({a:.6f}))")
+        expr = seg if expr is None else f"if(lt(T,{S[k + 1]:.6f}),{seg},{expr})"
+    return expr, S[-1]
+
+
+def transform(kind, side):
+    """Penapis transform untuk tetingkap kepala/ekor (sudah 200 fps). e=0 normal, e=1 pada cut."""
+    p = f"(1-t/{TH})" if side == "in" else f"(t/{TH})"
+    e = f"pow(min(1,max(0,{p})),3)"
+    sgn = 1 if side == "out" else -1
+    if kind == "zoom":            # zoom menembusi: keluar zoom in, masuk dari zoom besar
+        z = f"(1+1.3*{e})"
+        return [f"scale=w='2*trunc({W}*{z}/2)':h='2*trunc({H}*{z}/2)':eval=frame:flags=bicubic",
+                f"crop={W}:{H}:(iw-{W})/2:(ih-{H})/2"]
+    if kind in ("spin", "spinl"):  # pusing + zoom cukup untuk tutup bucu
+        d = 1 if kind == "spin" else -1
+        th = f"({sgn * d}*0.75*{e})"   # radian (~43 darjah)
+        z = f"(cos(abs({th}))+{H / W:.4f}*sin(abs({th}))+0.12*{e})"
+        return [f"scale=w='2*trunc({W}*{z}/2)':h='2*trunc({H}*{z}/2)':eval=frame:flags=bicubic",
+                f"rotate=a='{th}':ow={W}:oh={H}:c=black"]
+    if kind in ("whip", "whipl"):  # whip pan mendatar atas kanvas cermin
+        d = 1 if kind == "whip" else -1
+        sh = f"({sgn * d}*0.9*{W}*{e})"
+        return [f"pad={3 * W}:{H}:{W}:0", f"fillborders=left={W}:right={W}:mode=mirror",
+                f"crop={W}:{H}:'{W}+{sh}':0"]
+    raise ValueError(kind)
 
 
 def shot(i, s):
     src = os.path.join(RAW, s["clip"])
-    D = round(s["end"] - s["start"], 3)
-    s1, s2 = s["speed"] if isinstance(s["speed"], list) else (s["speed"], s["speed"])
-    S = D * (s1 + s2) / 2
+    D = s["end"] - s["start"]
+    expr, S = timemap(s["speed_keys"])
     v = measure(src, s["in"] + S / 2)
-    whip_in, whip_out = s.get("whip_in", False), s.get("whip_out", False)
-    z = ZOOM if (whip_in or whip_out) else 1.0
-    zw, zh = int(W * z) // 2 * 2, int(H * z) // 2 * 2
-    f = [f"trim=duration={S + 0.1:.3f}", "setpts=PTS-STARTPTS",
-         f"setpts=({timemap(s1, s2, D)})/TB", f"fps={FPS}",
-         f"trim=duration={D}", "setpts=PTS-STARTPTS"]
-    if s.get("interp"):   # slow-mo < 0.83x: jana frame tengah (optical flow) dahulu
-        f = [f"scale={zw}:{zh}:flags=lanczos",
-             "minterpolate=fps=120:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"] + f
-    if s.get("cx") is not None:   # klip landskap 16:9 -> crop 9:16
-        cx = s["cx"]
-        xexpr = f"(iw*({cx[0]}+({cx[1]}-{cx[0]})*t/{D})-ih*9/32)" if isinstance(cx, list) \
-            else f"(iw*{cx}-ih*9/32)"
-        f.append(f"crop=ih*9/16:ih:'max(0,min(iw-ih*9/16,{xexpr}))':0")
-    if s.get("rotate"):
-        f.append(f"rotate={s['rotate']}*PI/180:c=none,scale=iw*1.05:-2,crop=iw/1.05:ih/1.05")
-    f.append(f"scale={zw}:{zh}:flags=lanczos")
-    f.append(grade(v))
-    if z > 1:
-        mx = zw - W
-        cxm = mx // 2
-        e_in = f"if(lt(t,{WHIP}),{cxm}*(1-pow(1-t/{WHIP},3))+0,{cxm})" if whip_in else f"{cxm}"
-        if whip_out:
-            e = f"if(gt(t,{D - WHIP}),{cxm}+{cxm}*pow((t-{D - WHIP})/{WHIP},3),{e_in})"
-        else:
-            e = e_in
-        f.append(f"crop={W}:{H}:'{e}':{(zh - H) // 2}")
-        r = int(W * 0.06)
-        en = []
-        if whip_in:
-            en.append(f"lt(t,{WHIP * 0.8})")
-        if whip_out:
-            en.append(f"gt(t,{D - WHIP * 0.8})")
-        f.append(f"dblur=angle=0:radius={r}:enable='{'+'.join(en)}'")
-    f.append("format=yuv420p")
+    tin, tout = s.get("trans_in"), s.get("trans_out")
+    base = [f"trim=duration={S + 0.1:.3f}", "setpts=PTS-STARTPTS", f"setpts='({expr})/TB'",
+            f"fps={FPS}", f"trim=duration={D:.4f}", "setpts=PTS-STARTPTS",
+            f"scale={W}:{H}:flags=lanczos", grade(v), "format=yuv420p"]
+    g = [f"[0:v]{','.join(base)}[b]"]
+    hi = "fps=200"
+    blur = "tmix=frames=8"
+    parts = (["h"] if tin else []) + ["m"] + (["t"] if tout else [])
+    if len(parts) == 1:
+        g.append("[b]null[v]")
+    else:
+        g.append(f"[b]split={len(parts)}" + "".join(f"[{p}0]" for p in parts))
+        lab = []
+        if tin:
+            g.append(f"[h0]trim=0:{TH},setpts=PTS-STARTPTS,{hi},"
+                     f"{','.join(transform(tin, 'in'))},{blur},fps={FPS},format=yuv420p[h1]")
+            lab.append("[h1]")
+        m0, m1 = (TH if tin else 0), (D - TH if tout else D)
+        g.append(f"[m0]trim={m0:.4f}:{m1:.4f},setpts=PTS-STARTPTS[m1]")
+        lab.append("[m1]")
+        if tout:
+            g.append(f"[t0]trim={D - TH:.4f}:{D:.4f},setpts=PTS-STARTPTS,{hi},"
+                     f"{','.join(transform(tout, 'out'))},{blur},fps={FPS},format=yuv420p[t1]")
+            lab.append("[t1]")
+        g.append(f"{''.join(lab)}concat=n={len(lab)}:v=1:a=0[v]")
     out = os.path.join(OUT, f"s{i:02d}.mp4")
-    run(["ffmpeg", "-y", "-ss", str(s["in"]), "-t", f"{S + 0.6:.3f}", "-i", src, "-an", "-vf", ",".join(f),
-         "-c:v", "libx264", "-preset", "veryfast" if MODE == "preview" else "slow",
-         "-crf", "23" if MODE == "preview" else "14", "-r", str(FPS), out])
+    run(["ffmpeg", "-y", "-ss", str(s["in"]), "-t", f"{S + 0.6:.3f}", "-i", src, "-an",
+         "-filter_complex", ";".join(g), "-map", "[v]", "-frames:v", str(round(D * FPS)),
+         "-c:v", "libx264", "-preset", "veryfast" if FAST else "slow",
+         "-crf", "22" if FAST else "14", "-r", str(FPS), out])
     return out
 
 
 def main():
     segs = []
     for i, s in enumerate(EDL["shots"]):
-        print(f"shot {i+1:2d}/{len(EDL['shots'])}  {s['clip']}  {s['start']:.2f}-{s['end']:.2f}", flush=True)
+        print(f"shot {i + 1}/{len(EDL['shots'])}  {s['clip']}  {s['start']:.2f}-{s['end']:.2f}", flush=True)
         segs.append(shot(i, s))
     lst = os.path.join(OUT, "list.txt")
     open(lst, "w").write("".join(f"file '{p}'\n" for p in segs))
@@ -117,30 +136,31 @@ def main():
     total = EDL["duration"]
     m = EDL["music"]
     wh = os.path.join(ROOT, EDL["sfx"]["whoosh"])
-    whips = [s["start"] for s in EDL["shots"] if s.get("whip_in")]
+    cuts = [s["start"] for s in EDL["shots"] if s.get("trans_in")]
     inputs = ["-i", video, "-ss", str(m["in"]), "-t", str(total), "-i", os.path.join(ROOT, m["file"])]
-    for _ in whips:
+    for _ in cuts:
         inputs += ["-i", wh]
-    af = [f"[1:a]afade=t=in:d=0.05,afade=t=out:st={total - m['fade_out']}:d={m['fade_out']}[mus]"]
+    af = [f"[1:a]afade=t=in:d=0.3,afade=t=out:st={total - m['fade_out']}:d={m['fade_out']}[mus]"]
     mix = ["[mus]"]
-    for k, t in enumerate(whips):
+    for k, t in enumerate(cuts):
         d = int(max(0, t - 0.3) * 1000)
         af.append(f"[{k + 2}:a]volume={EDL['sfx']['whoosh_gain']}dB,adelay={d}|{d}[w{k}]")
         mix.append(f"[w{k}]")
-    af.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.85:level=false[a]")
+    af.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,"
+              "aresample=48000,alimiter=limit=0.85:level=false[a]")
     vf = f"[0:v]fade=t=out:st={total - 1.5}:d=1.5"
     if MODE == "preview":
         font = os.path.join(ROOT, "assets", "fonts", "Poppins-Bold.ttf")
         vf += (f",drawtext=fontfile={font}:text='PREVIEW':fontcolor=0x4FC3F7@0.55:"
                f"fontsize={int(H * 0.028)}:x=w-tw-{int(W * 0.04)}:y={int(H * 0.03)}")
     vf += "[v]"
-    final = os.path.join(ROOT, "renders",
-                         "drone-reels_preview_540x960.mp4" if MODE == "preview"
-                         else "drone-reels_reels_1080x1920_v1.mp4")
+    name = {"preview": "drone-reels_preview_540x960.mp4",
+            "final": "drone-reels_tiktok_1080x1920_v2.mp4",
+            "final4k": "drone-reels_tiktok_2160x3840_v2.mp4"}[MODE]
+    final = os.path.join(ROOT, "renders", name)
     run(["ffmpeg", "-y", *inputs, "-filter_complex", vf + ";" + ";".join(af),
-         "-map", "[v]", "-map", "[a]", "-c:v", "libx264",
-         "-preset", "veryfast" if MODE == "preview" else "slow",
-         "-crf", "24" if MODE == "preview" else "16", "-profile:v", "high", "-pix_fmt", "yuv420p",
+         "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast" if FAST else "slow",
+         "-crf", "23" if FAST else "16", "-profile:v", "high", "-pix_fmt", "yuv420p",
          "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
          "-r", str(FPS), "-c:a", "aac", "-b:a", "320k", "-ar", "48000",
          "-t", str(total), "-movflags", "+faststart", final])
