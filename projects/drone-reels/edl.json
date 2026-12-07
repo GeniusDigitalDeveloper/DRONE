@@ -1,0 +1,252 @@
+{
+ "duration": 60.0,
+ "fps": 50,
+ "size": [
+  1080,
+  1920
+ ],
+ "bpm": 110,
+ "music": {
+  "file": "assets/music/newer-wave-kevin-macleod.mp3",
+  "title": "Newer Wave",
+  "artist": "Kevin MacLeod",
+  "license": "CC BY 4.0",
+  "in": 20.215,
+  "fade_out": 3.0
+ },
+ "sfx": {
+  "whoosh": "assets/sfx/whoosh-short.mp3",
+  "whoosh_gain": -6
+ },
+ "shots": [
+  {
+   "start": 0.0,
+   "end": 2.18,
+   "clip": "0090_ms.MP4",
+   "in": 0.0,
+   "speed": 1.2,
+   "desc": "HOOK: top-down menara merah-putih berpusing (vertigo)",
+   "whip_out": true
+  },
+  {
+   "start": 2.18,
+   "end": 4.37,
+   "clip": "0081_video.mp4",
+   "in": 4.3,
+   "speed": 1.0,
+   "desc": "Drone naik atas bumbung, pokok kelapa + langit senja",
+   "cx": 0.42,
+   "whip_in": true
+  },
+  {
+   "start": 4.37,
+   "end": 6.55,
+   "clip": "0081_video.mp4",
+   "in": 8.0,
+   "speed": 1.0,
+   "desc": "Terbang ke depan atas lorong, nampak taman perumahan",
+   "cx": 0.38
+  },
+  {
+   "start": 6.55,
+   "end": 8.73,
+   "clip": "0081_video.mp4",
+   "in": 14.0,
+   "speed": 2.5,
+   "desc": "Pan taman perumahan, awan senja (dilajukan 2.5x)",
+   "cx": 0.3
+  },
+  {
+   "start": 8.73,
+   "end": 10.91,
+   "clip": "0089_ms.MP4",
+   "in": 1.0,
+   "speed": 1.6,
+   "desc": "Bird's eye condong, turun ke arah kampung"
+  },
+  {
+   "start": 10.91,
+   "end": 13.09,
+   "clip": "0089_ms.MP4",
+   "in": 12.0,
+   "speed": [
+    2.4,
+    0.83
+   ],
+   "desc": "Approach menara: SPEED RAMP laju -> perlahan"
+  },
+  {
+   "start": 13.09,
+   "end": 15.27,
+   "clip": "0090_ms.MP4",
+   "in": 3.0,
+   "speed": 1.6,
+   "desc": "Menara yang sama dari atas (motion-match), menara keluar frame"
+  },
+  {
+   "start": 15.27,
+   "end": 17.33,
+   "clip": "0091_ms.MP4",
+   "in": 1.0,
+   "speed": 1.45,
+   "desc": "Top-down berpusing atas hutan & jalan",
+   "whip_out": true
+  },
+  {
+   "start": 17.33,
+   "end": 19.36,
+   "clip": "0094_ms.MP4",
+   "in": 0.5,
+   "speed": 1.6,
+   "desc": "Top-down turun ke rumah",
+   "whip_in": true
+  },
+  {
+   "start": 19.36,
+   "end": 21.54,
+   "clip": "0095_ms.MP4",
+   "in": 3.8,
+   "speed": [
+    2.2,
+    1.0
+   ],
+   "desc": "Orbit/spiral top-down, dedah bumbung solar: SPEED RAMP"
+  },
+  {
+   "start": 21.54,
+   "end": 23.72,
+   "clip": "0096_ms.MP4",
+   "in": 0.0,
+   "speed": 1.8,
+   "desc": "Gerak sisi atas deretan bumbung solar (motion-match)"
+  },
+  {
+   "start": 23.72,
+   "end": 25.91,
+   "clip": "0096_ms.MP4",
+   "in": 4.2,
+   "speed": 1.8,
+   "desc": "Undur & naik, nampak deretan rumah"
+  },
+  {
+   "start": 25.91,
+   "end": 28.09,
+   "clip": "0081_video.mp4",
+   "in": 22.0,
+   "speed": 2.2,
+   "desc": "Taman perumahan + awan senja merah jambu",
+   "cx": 0.3,
+   "whip_out": true
+  },
+  {
+   "start": 28.09,
+   "end": 30.27,
+   "clip": "0081_video.mp4",
+   "in": 32.0,
+   "speed": 1.6,
+   "desc": "Pan ke pantai (whip pan)",
+   "cx": [
+    0.12,
+    0.3
+   ],
+   "whip_in": true
+  },
+  {
+   "start": 30.27,
+   "end": 32.45,
+   "clip": "0089_ms.MP4",
+   "in": 5.0,
+   "speed": 1.6,
+   "desc": "Bird's eye bergerak ke depan"
+  },
+  {
+   "start": 32.45,
+   "end": 34.92,
+   "clip": "0081_video.mp4",
+   "in": 36.0,
+   "speed": 1.4,
+   "desc": "Menara di depan laut (crop ikut menara)",
+   "cx": [
+    0.3,
+    0.85
+   ],
+   "whip_out": true
+  },
+  {
+   "start": 34.92,
+   "end": 39.28,
+   "clip": "0092_ms.MP4",
+   "in": 1.3,
+   "speed": [
+    1.6,
+    0.83
+   ],
+   "desc": "HERO: naik & dongak, dedah pantai, laut, pulau. SPEED RAMP pada lift muzik",
+   "whip_in": true
+  },
+  {
+   "start": 39.28,
+   "end": 41.46,
+   "clip": "0081_video.mp4",
+   "in": 41.0,
+   "speed": 1.3,
+   "desc": "Teluk & pulau (motion-match pantai)",
+   "cx": 0.33
+  },
+  {
+   "start": 41.46,
+   "end": 43.64,
+   "clip": "0081_video.mp4",
+   "in": 44.0,
+   "speed": 1.5,
+   "desc": "Pan dari pantai ke hutan & jalan",
+   "cx": 0.5
+  },
+  {
+   "start": 43.64,
+   "end": 45.82,
+   "clip": "0091_ms.MP4",
+   "in": 5.5,
+   "speed": 1.6,
+   "desc": "Top-down berpusing ke rumah"
+  },
+  {
+   "start": 45.82,
+   "end": 48.0,
+   "clip": "0094_ms.MP4",
+   "in": 5.0,
+   "speed": [
+    1.6,
+    0.83
+   ],
+   "desc": "Top-down turun rapat ke rumah: ramp perlahan"
+  },
+  {
+   "start": 48.0,
+   "end": 52.36,
+   "clip": "0096_ms.MP4",
+   "in": 10.5,
+   "speed": [
+    1.6,
+    0.83
+   ],
+   "desc": "HERO 2: naik tinggi, nampak bukit & bandar. SPEED RAMP"
+  },
+  {
+   "start": 52.36,
+   "end": 56.18,
+   "clip": "0092_ms.MP4",
+   "in": 6.55,
+   "speed": 0.83,
+   "desc": "Outro: laut & langit senja merah jambu (slow-mo)"
+  },
+  {
+   "start": 56.18,
+   "end": 60.0,
+   "clip": "0093_ms.MP4",
+   "in": 1.0,
+   "speed": 0.83,
+   "desc": "Outro: laut tenang, fade ke hitam"
+  }
+ ]
+}
