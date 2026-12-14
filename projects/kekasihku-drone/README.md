@@ -1,17 +1,17 @@
 # Kekasihku — RMC Monsoon Ride 2026 × Permata Camar (video drone + rakaman)
 
-**Output:** 9:16 menegak, 4K 2160×3840, 30 fps, 63.3 s · **Status:** PREVIEW (1080×1920) — menunggu kelulusan ustaz untuk render 4K.
-**Lagu:** Rahmat — *Kekasihku*, mula 1:11.0 (sejurus sebelum lirik "Di sisi terlenalah setia", vokal 1:12.3) hingga 2:14.3 (instrumental selepas "Kekasih hati"). Fade in 1.2 s, fade out 4.5 s, -14 LUFS.
+**Output:** 9:16 menegak, 4K 2160×3840, 30 fps, 1:45.5 · **Status:** PREVIEW (1080×1920) — menunggu kelulusan ustaz untuk render 4K.
+**Lagu:** Rahmat — *Kekasihku*, mula 1:11.0 (sejurus sebelum lirik "Di sisi terlenalah setia", vokal 1:12.3) hingga 2:56.5 (fade selepas "...kekal berpanjangan", korus kedua). Fade in 1.2 s, fade out 4.5 s, -14 LUFS.
 
 ## Struktur (cut atas beat, 73.9 BPM)
 
 | Masa | Babak | Isi |
 |---|---|---|
-| 0:00–0:05 | Pembuka | Drone approach dewan + tajuk "RMC MONSOON RIDE 2026" (shot laut/pantai/jalan dibuang atas permintaan ustaz) |
-| 0:05–0:26 | Bikers tiba | Motosikal, drone statik atas biker (D0114 — hanya bahagian hover, bahagian gimbal naik-turun & berpusing dibuang), kenderaan sokongan |
-| 0:26–0:44 | Majlis | Ucapan, hadirin, anak-anak, bergambar beramai-ramai |
-| 0:44–0:50 | Drone | Push-in bumbung, orbit dewan, pandangan luas statik |
-| 0:50–1:03 | Penutup | Kompang → bikers keluar pagar + "TERIMA KASIH", fade ke hitam |
+| 0:00–0:05 | Pembuka | Drone approach dewan + tajuk "RMC MONSOON RIDE 2026" |
+| 0:05–0:34 | Bikers tiba | Motosikal, kenderaan sokongan, drone statik atas biker (D0114 — bahagian hover sahaja) |
+| 0:34–0:49 | Drone | Drone statik / pan perlahan atas kompleks dewan (tiada gimbal naik-turun) |
+| 0:49–1:17 | Majlis & ucapan | Ucapan (kelajuan biasa), hadirin, anak-anak, bergambar beramai-ramai, drone |
+| 1:17–1:45 | Penutup | Kompang → bikers keluar pagar + "TERIMA KASIH", fade ke hitam |
 
 Senarai shot penuh: [`edl.json`](edl.json) (dijana oleh [`edl_src.py`](edl_src.py)). Klip yang tak digunakan (atas permintaan ustaz): IMG_4209, dan drone laut/pantai/jalan (D0111, D0112, M0118, M0119, M0121, M0122). Bahagian kamera berpusing/pan laju dikesan automatik (`scripts/motion_scan.py`) dan dielakkan.
 

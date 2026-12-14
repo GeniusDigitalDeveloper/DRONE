@@ -8,10 +8,10 @@
   "title": "Kekasihku",
   "artist": "Rahmat",
   "song_in": 71.04,
-  "duration": 63.3,
+  "duration": 105.5,
   "fade_in": 1.2,
-  "fade_out": 4.5,
-  "note": "Mula sejurus sebelum lirik 'Di sisi terlenalah setia' (vokal 1:12.3), tamat sebelum korus kedua"
+  "fade_out": 6.0,
+  "note": "Mula sejurus sebelum lirik 'Di sisi terlenalah setia' (vokal 1:12.3), tamat dengan fade selepas '...kekal berpanjangan' (korus kedua)"
  },
  "titles": [
   {
@@ -23,8 +23,8 @@
   {
    "text": "TERIMA KASIH",
    "sub": "RMC MONSOON RIDE 2026",
-   "start": 58.3,
-   "end": 62.699999999999996
+   "start": 98.5,
+   "end": 104.7
   }
  ],
  "shots": [
@@ -39,246 +39,354 @@
   },
   {
    "id": "s02",
-   "clip": "IMG_4158.MOV",
+   "clip": "M0118.MP4",
    "start": 4.866666666666666,
-   "end": 6.5,
-   "in": 0.3,
-   "rate": 0.75,
-   "role": "motosikal di depan dewan"
+   "end": 8.1,
+   "in": 2.0,
+   "rate": 0.6,
+   "role": "drone statik: top-down kompleks dewan"
   },
   {
    "id": "s03",
+   "clip": "IMG_4158.MOV",
+   "start": 8.1,
+   "end": 11.366666666666667,
+   "in": 0.3,
+   "rate": 0.8,
+   "role": "motosikal di depan dewan"
+  },
+  {
+   "id": "s04",
    "clip": "D0114.mp4",
-   "start": 6.5,
-   "end": 8.1,
+   "start": 11.366666666666667,
+   "end": 13.0,
    "in": 124.3,
    "rate": 0.6,
    "role": "drone statik: biker melintas parkir"
   },
   {
-   "id": "s04",
+   "id": "s05",
    "clip": "IMG_4214.MOV",
-   "start": 8.1,
-   "end": 9.733333333333333,
+   "start": 13.0,
+   "end": 14.6,
    "in": 0.2,
    "rate": 0.75,
    "role": "barisan motosikal"
   },
   {
-   "id": "s05",
+   "id": "s06",
    "clip": "IMG_4217.MOV",
-   "start": 9.733333333333333,
-   "end": 11.366666666666667,
+   "start": 14.6,
+   "end": 16.233333333333334,
    "in": 3.6,
    "rate": 0.75,
    "role": "Harley diparkir"
   },
   {
-   "id": "s06",
+   "id": "s07",
    "clip": "IMG_4220.MOV",
-   "start": 11.366666666666667,
-   "end": 13.0,
-   "in": 0.0,
+   "start": 16.233333333333334,
+   "end": 17.866666666666667,
+   "in": 0.1,
    "rate": 0.75,
    "role": "motosikal (sebelum kamera berpusing)"
   },
   {
-   "id": "s07",
+   "id": "s08",
+   "clip": "D0114.mp4",
+   "start": 17.866666666666667,
+   "end": 19.466666666666665,
+   "in": 108.2,
+   "rate": 0.6,
+   "role": "drone statik: bikers dekat dewan"
+  },
+  {
+   "id": "s09",
    "clip": "IMG_4222.MOV",
-   "start": 13.0,
-   "end": 16.233333333333334,
-   "in": 2.5,
+   "start": 19.466666666666665,
+   "end": 22.733333333333334,
+   "in": 0.3,
    "rate": 0.75,
    "role": "motosikal masuk"
   },
   {
-   "id": "s08",
+   "id": "s10",
    "clip": "IMG_4223.MOV",
-   "start": 16.233333333333334,
-   "end": 17.866666666666667,
+   "start": 22.733333333333334,
+   "end": 24.333333333333332,
    "in": 3.0,
    "rate": 0.75,
    "role": "kenderaan sokongan datang"
   },
   {
-   "id": "s09",
+   "id": "s11",
    "clip": "IMG_4224.MOV",
-   "start": 17.866666666666667,
-   "end": 21.1,
-   "in": 1.6,
+   "start": 24.333333333333332,
+   "end": 27.6,
+   "in": 1.0,
    "rate": 0.75,
    "role": "kenderaan sokongan rasmi lalu"
   },
   {
-   "id": "s10",
+   "id": "s12",
    "clip": "IMG_4220.MOV",
-   "start": 21.1,
-   "end": 22.733333333333334,
-   "in": 5.6,
+   "start": 27.6,
+   "end": 29.2,
+   "in": 5.4,
    "rate": 0.75,
    "role": "motosikal merah-putih (selepas pusing)"
   },
   {
-   "id": "s11",
-   "clip": "IMG_4210.MOV",
-   "start": 22.733333333333334,
-   "end": 24.333333333333332,
-   "in": 4.0,
-   "rate": 0.75,
-   "role": "bikers bersama anak-anak"
-  },
-  {
-   "id": "s12",
+   "id": "s13",
    "clip": "D0114.mp4",
-   "start": 24.333333333333332,
-   "end": 25.966666666666665,
+   "start": 29.2,
+   "end": 30.833333333333332,
    "in": 100.0,
    "rate": 0.6,
    "role": "drone statik: rider di padang"
   },
   {
-   "id": "s13",
-   "clip": "M0120.MP4",
-   "start": 25.966666666666665,
-   "end": 27.6,
-   "in": 4.0,
-   "rate": 0.6,
-   "role": "drone kawasan dewan"
-  },
-  {
    "id": "s14",
-   "clip": "IMG_4181.MOV",
-   "start": 27.6,
-   "end": 29.2,
-   "in": 0.0,
-   "rate": 0.75,
-   "role": "hadirin"
+   "clip": "IMG_4210.MOV",
+   "start": 30.833333333333332,
+   "end": 34.06666666666667,
+   "in": 0.2,
+   "rate": 0.8,
+   "role": "bikers bersama anak-anak"
   },
   {
    "id": "s15",
-   "clip": "IMG_4180.MOV",
-   "start": 29.2,
-   "end": 32.46666666666667,
-   "in": 6.0,
-   "rate": 0.75,
-   "role": "ucapan di bawah banner"
+   "clip": "M0120.MP4",
+   "start": 34.06666666666667,
+   "end": 37.333333333333336,
+   "in": 0.3,
+   "rate": 0.6,
+   "role": "drone pan perlahan atas dewan"
   },
   {
    "id": "s16",
-   "clip": "IMG_4178.MOV",
-   "start": 32.46666666666667,
-   "end": 34.06666666666667,
-   "in": 7.2,
-   "rate": 0.75,
-   "role": "hadirin mendengar"
+   "clip": "D0114.mp4",
+   "start": 37.333333333333336,
+   "end": 38.96666666666667,
+   "in": 63.8,
+   "rate": 0.6,
+   "role": "drone statik: dewan & gelanggang"
   },
   {
    "id": "s17",
-   "clip": "IMG_4179.MOV",
-   "start": 34.06666666666667,
-   "end": 35.7,
-   "in": 4.5,
-   "rate": 0.75,
-   "role": "anak-anak"
+   "clip": "M0119.MP4",
+   "start": 38.96666666666667,
+   "end": 40.56666666666667,
+   "in": 9.4,
+   "rate": 0.6,
+   "role": "drone statik"
   },
   {
    "id": "s18",
-   "clip": "IMG_4186.MOV",
-   "start": 35.7,
-   "end": 38.96666666666667,
-   "in": 3.0,
-   "rate": 0.75,
-   "role": "pan hadirin + banner"
+   "clip": "D0113.mp4",
+   "start": 40.56666666666667,
+   "end": 42.2,
+   "in": 65.0,
+   "rate": 0.6,
+   "role": "drone statik atas dewan"
   },
   {
    "id": "s19",
-   "clip": "IMG_4189.MOV",
-   "start": 38.96666666666667,
-   "end": 40.56666666666667,
-   "in": 2.0,
-   "rate": 0.75,
-   "role": "wide semua hadirin"
+   "clip": "D0114.mp4",
+   "start": 42.2,
+   "end": 43.833333333333336,
+   "in": 54.5,
+   "rate": 0.6,
+   "role": "drone statik top-down"
   },
   {
    "id": "s20",
-   "clip": "IMG_4188.MOV",
-   "start": 40.56666666666667,
-   "end": 42.2,
-   "in": 0.5,
-   "rate": 0.75,
-   "role": "bergambar"
+   "clip": "M0125.MP4",
+   "start": 43.833333333333336,
+   "end": 47.06666666666667,
+   "in": 9.2,
+   "rate": 0.6,
+   "role": "drone statik: pandangan luas"
   },
   {
    "id": "s21",
+   "clip": "D0113.mp4",
+   "start": 47.06666666666667,
+   "end": 48.7,
+   "in": 46.3,
+   "rate": 0.6,
+   "role": "drone statik ke dewan"
+  },
+  {
+   "id": "s22",
+   "clip": "IMG_4181.MOV",
+   "start": 48.7,
+   "end": 51.93333333333333,
+   "in": 0.2,
+   "rate": 1.0,
+   "role": "hadirin"
+  },
+  {
+   "id": "s23",
+   "clip": "IMG_4180.MOV",
+   "start": 51.93333333333333,
+   "end": 56.8,
+   "in": 0.5,
+   "rate": 1.0,
+   "role": "ucapan"
+  },
+  {
+   "id": "s24",
+   "clip": "IMG_4178.MOV",
+   "start": 56.8,
+   "end": 60.06666666666667,
+   "in": 0.2,
+   "rate": 1.0,
+   "role": "hadirin mendengar"
+  },
+  {
+   "id": "s25",
+   "clip": "IMG_4180.MOV",
+   "start": 60.06666666666667,
+   "end": 63.3,
+   "in": 10.5,
+   "rate": 1.0,
+   "role": "ucapan"
+  },
+  {
+   "id": "s26",
+   "clip": "IMG_4179.MOV",
+   "start": 63.3,
+   "end": 64.93333333333334,
+   "in": 0.2,
+   "rate": 0.8,
+   "role": "anak-anak"
+  },
+  {
+   "id": "s27",
+   "clip": "IMG_4181.MOV",
+   "start": 64.93333333333334,
+   "end": 66.53333333333333,
+   "in": 6.9,
+   "rate": 1.0,
+   "role": "hadirin"
+  },
+  {
+   "id": "s28",
+   "clip": "IMG_4180.MOV",
+   "start": 66.53333333333333,
+   "end": 68.16666666666667,
+   "in": 17.0,
+   "rate": 1.0,
+   "role": "ucapan"
+  },
+  {
+   "id": "s29",
+   "clip": "IMG_4186.MOV",
+   "start": 68.16666666666667,
+   "end": 71.4,
+   "in": 0.3,
+   "rate": 0.8,
+   "role": "pan hadirin + banner"
+  },
+  {
+   "id": "s30",
+   "clip": "IMG_4189.MOV",
+   "start": 71.4,
+   "end": 74.66666666666667,
+   "in": 0.3,
+   "rate": 1.0,
+   "role": "semua hadirin"
+  },
+  {
+   "id": "s31",
+   "clip": "IMG_4188.MOV",
+   "start": 74.66666666666667,
+   "end": 77.9,
+   "in": 0.3,
+   "rate": 0.8,
+   "role": "bergambar"
+  },
+  {
+   "id": "s32",
    "clip": "IMG_4187.MOV",
-   "start": 42.2,
-   "end": 43.833333333333336,
+   "start": 77.9,
+   "end": 79.53333333333333,
    "in": 3.4,
    "rate": 0.75,
    "role": "bergambar beramai-ramai"
   },
   {
-   "id": "s22",
+   "id": "s33",
    "clip": "M0124.MP4",
-   "start": 43.833333333333336,
-   "end": 45.43333333333333,
-   "in": 3.0,
+   "start": 79.53333333333333,
+   "end": 81.13333333333334,
+   "in": 0.5,
    "rate": 0.6,
    "role": "drone tolak ke bumbung dewan"
   },
   {
-   "id": "s23",
+   "id": "s34",
    "clip": "D0113.mp4",
-   "start": 45.43333333333333,
-   "end": 47.06666666666667,
-   "in": 55.0,
+   "start": 81.13333333333334,
+   "end": 82.76666666666667,
+   "in": 70.0,
    "rate": 0.6,
-   "role": "drone orbit dewan (tanpa gimbal naik-turun)"
+   "role": "drone statik atas dewan"
   },
   {
-   "id": "s24",
-   "clip": "M0125.MP4",
-   "start": 47.06666666666667,
-   "end": 50.3,
-   "in": 10.2,
-   "rate": 0.6,
-   "role": "drone statik: pandangan luas"
-  },
-  {
-   "id": "s25",
+   "id": "s35",
    "clip": "IMG_4202.MOV",
-   "start": 50.3,
-   "end": 53.56666666666667,
-   "in": 5.3,
-   "rate": 0.75,
+   "start": 82.76666666666667,
+   "end": 86.03333333333333,
+   "in": 2.3,
+   "rate": 0.8,
    "role": "kompang"
   },
   {
-   "id": "s26",
+   "id": "s36",
    "clip": "IMG_4207.MOV",
-   "start": 53.56666666666667,
-   "end": 56.8,
-   "in": 3.0,
-   "rate": 0.75,
+   "start": 86.03333333333333,
+   "end": 89.26666666666667,
+   "in": 0.2,
+   "rate": 0.8,
    "role": "kompang"
   },
   {
-   "id": "s27",
+   "id": "s37",
+   "clip": "IMG_4202.MOV",
+   "start": 89.26666666666667,
+   "end": 90.9,
+   "in": 14.2,
+   "rate": 0.8,
+   "role": "kompang"
+  },
+  {
+   "id": "s38",
+   "clip": "IMG_4207.MOV",
+   "start": 90.9,
+   "end": 92.5,
+   "in": 5.5,
+   "rate": 0.8,
+   "role": "kompang"
+  },
+  {
+   "id": "s39",
    "clip": "IMG_4225.MOV",
-   "start": 56.8,
-   "end": 60.06666666666667,
-   "in": 8.5,
-   "rate": 0.75,
+   "start": 92.5,
+   "end": 95.76666666666667,
+   "in": 7.0,
+   "rate": 0.8,
    "role": "bikers keluar pagar"
   },
   {
-   "id": "s28",
+   "id": "s40",
    "clip": "IMG_4225.MOV",
-   "start": 60.06666666666667,
-   "end": 63.3,
+   "start": 95.76666666666667,
+   "end": 105.5,
    "in": 24.0,
-   "rate": 0.75,
-   "role": "bikers keluar pagar (dekat), fade ke hitam"
+   "rate": 0.8,
+   "role": "bikers keluar pagar + TERIMA KASIH, fade ke hitam"
   }
  ]
 }
