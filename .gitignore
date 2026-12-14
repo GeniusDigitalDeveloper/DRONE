@@ -9,3 +9,6 @@ footage/raw/
 node_modules/
 *.MP4
 *.mov
+work/
+**/work/
+projects/kekasihku-drone/assets/music/*.mp3
