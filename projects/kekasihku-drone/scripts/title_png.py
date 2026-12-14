@@ -3,11 +3,15 @@
 Guna: python3 scripts/title_png.py <font.ttf> "<teks>" <saiz_px> <out.png> [sub_font sub_teks sub_saiz]"""
 import sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-def render(font, text, size, stroke=None, grad=((255,226,80),(255,128,0),(214,20,20)), shadow=True):
+def render(font, text, size, stroke=None, grad=((255,226,80),(255,128,0),(214,20,20)), shadow=True, track=0):
     f = ImageFont.truetype(font, size); stroke = stroke or max(4, size//12)
-    l, t, r, b = f.getbbox(text, stroke_width=stroke); w, h = r - l + 40, b - t + 40
-    mask = Image.new("L", (w, h)); ImageDraw.Draw(mask).text((20 - l, 20 - t), text, font=f, fill=255)
-    smask = Image.new("L", (w, h)); ImageDraw.Draw(smask).text((20 - l, 20 - t), text, font=f, fill=255, stroke_width=stroke, stroke_fill=255)
+    # track = jarak tambahan antara huruf (px) supaya huruf tak bercantum
+    xs = [f.getlength(text[:i]) + i * track for i in range(len(text))]
+    l, t, r, b = f.getbbox(text, stroke_width=stroke); r += track * (len(text) - 1); w, h = int(r - l + 40), b - t + 40
+    mask = Image.new("L", (w, h)); smask = Image.new("L", (w, h)); dm, ds = ImageDraw.Draw(mask), ImageDraw.Draw(smask)
+    for x, ch in zip(xs, text):
+        dm.text((20 - l + x, 20 - t), ch, font=f, fill=255)
+        ds.text((20 - l + x, 20 - t), ch, font=f, fill=255, stroke_width=stroke, stroke_fill=255)
     g = Image.new("RGB", (1, h)); top, mid, bot = grad
     for y in range(h):
         k = y / (h - 1)

@@ -44,7 +44,7 @@ from PIL import Image
 TFONT, SFONT = "assets/fonts/MetalMania-Regular.ttf", "assets/fonts/BebasNeue-Regular.ttf"
 tin = []
 for k, ti in enumerate(edl["titles"]):
-    lines = [title_img(TFONT, ln, 220) for ln in ti["text"].split("|")]
+    lines = [title_img(TFONT, ln, 220, track=18) for ln in ti["text"].split("|")]
     main = Image.new("RGBA", (max(l.width for l in lines), sum(l.height for l in lines) - 60 * (len(lines) - 1)), (0, 0, 0, 0)); y = 0
     for l in lines: main.alpha_composite(l, ((main.width - l.width) // 2, y)); y += l.height - 60
     if ti["sub"]:
