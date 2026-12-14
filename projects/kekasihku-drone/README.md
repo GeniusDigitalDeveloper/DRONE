@@ -5,15 +5,18 @@
 
 ## Struktur (cut atas beat, 73.9 BPM)
 
-| Masa | Babak | Isi |
-|---|---|---|
-| 0:00–0:05 | Pembuka | Drone approach dewan + tajuk "RMC MONSOON RIDE 2026" |
-| 0:05–0:34 | Bikers tiba | Motosikal, kenderaan sokongan, drone statik atas biker (D0114 — bahagian hover sahaja) |
-| 0:34–0:49 | Drone | Drone statik / pan perlahan atas kompleks dewan (tiada gimbal naik-turun) |
-| 0:49–1:17 | Majlis & ucapan | Ucapan (kelajuan biasa), hadirin, anak-anak, bergambar beramai-ramai, drone |
-| 1:17–1:45 | Penutup | Kompang → bikers keluar pagar + "TERIMA KASIH", fade ke hitam |
+Disusun ikut **masa rakaman sebenar** (metadata kamera):
 
-Senarai shot penuh: [`edl.json`](edl.json) (dijana oleh [`edl_src.py`](edl_src.py)). Klip yang tak digunakan (atas permintaan ustaz): IMG_4209, dan drone laut/pantai/jalan (D0111, D0112, M0118, M0119, M0121, M0122). Bahagian kamera berpusing/pan laju dikesan automatik (`scripts/motion_scan.py`) dan dielakkan.
+| Masa video | Babak | Klip (masa rakaman) |
+|---|---|---|
+| 0:00–0:13 | Pembuka + bikers tiba | Drone M0123 + tajuk, IMG_4158 (09:04), drone statik D0114 atas biker (09:51) |
+| 0:13–0:43 | Ucapan | IMG_4178–4181 (10:26) |
+| 0:43–0:55 | Bergambar | IMG_4186–4189 (10:29) |
+| 0:55–1:11 | Kompang | IMG_4202, 4207 (10:33–10:35) |
+| 1:11–1:29 | Bikers bersiap balik | IMG_4210–4224 (10:40–10:44) |
+| 1:29–1:45 | Keluar pagar (paling akhir) | IMG_4225 (10:47) + "TERIMA KASIH", fade ke hitam |
+
+Senarai shot penuh: [`edl.json`](edl.json) (dijana oleh [`edl_src.py`](edl_src.py)). Klip yang tak digunakan (atas permintaan ustaz): IMG_4209; drone laut/pantai/jalan (D0111, D0112, M0121, M0122); drone pan ke tepi/senget dan drone kawasan dewan (M0118, M0119, M0120, M0124, M0125, D0113). Bahagian kamera berpusing/pan laju dikesan automatik (`scripts/motion_scan.py`) dan dielakkan.
 
 ## Warna — cinematic
 
