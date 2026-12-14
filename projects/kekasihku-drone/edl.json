@@ -8,10 +8,10 @@
   "title": "Kekasihku",
   "artist": "Rahmat",
   "song_in": 71.04,
-  "duration": 105.5,
+  "duration": 82.76666666666667,
   "fade_in": 1.2,
   "fade_out": 6.0,
-  "note": "Mula sejurus sebelum lirik 'Di sisi terlenalah setia' (vokal 1:12.3), tamat dengan fade selepas '...kekal berpanjangan' (korus kedua)"
+  "note": "Mula sejurus sebelum lirik 'Di sisi terlenalah setia' (vokal 1:12.3), tamat dengan fade di hujung instrumental, sebelum korus kedua"
  },
  "titles": [
   {
@@ -23,8 +23,8 @@
   {
    "text": "TERIMA KASIH",
    "sub": "RMC MONSOON RIDE 2026",
-   "start": 98.5,
-   "end": 104.7
+   "start": 75.76666666666667,
+   "end": 81.96666666666667
   }
  ],
  "shots": [
@@ -80,7 +80,7 @@
    "end": 16.233333333333334,
    "in": 0.2,
    "rate": 1.0,
-   "role": "hadirin mendengar"
+   "role": "hadirin"
   },
   {
    "id": "s07",
@@ -89,212 +89,140 @@
    "end": 22.733333333333334,
    "in": 0.5,
    "rate": 1.0,
-   "role": "ucapan"
+   "role": "ucapan (satu shot berterusan)"
   },
   {
    "id": "s08",
    "clip": "IMG_4181.MOV",
    "start": 22.733333333333334,
-   "end": 25.966666666666665,
+   "end": 27.6,
    "in": 0.2,
    "rate": 1.0,
-   "role": "hadirin"
+   "role": "hadirin mendengar"
   },
   {
    "id": "s09",
-   "clip": "IMG_4180.MOV",
-   "start": 25.966666666666665,
-   "end": 30.833333333333332,
-   "in": 9.0,
-   "rate": 1.0,
-   "role": "ucapan"
-  },
-  {
-   "id": "s10",
    "clip": "IMG_4179.MOV",
-   "start": 30.833333333333332,
-   "end": 34.06666666666667,
+   "start": 27.6,
+   "end": 30.833333333333332,
    "in": 0.2,
    "rate": 0.8,
    "role": "anak-anak"
   },
   {
-   "id": "s11",
-   "clip": "IMG_4180.MOV",
-   "start": 34.06666666666667,
-   "end": 38.96666666666667,
-   "in": 15.0,
-   "rate": 1.0,
-   "role": "ucapan"
-  },
-  {
-   "id": "s12",
-   "clip": "IMG_4181.MOV",
-   "start": 38.96666666666667,
-   "end": 42.2,
-   "in": 6.9,
-   "rate": 1.0,
-   "role": "hadirin"
-  },
-  {
-   "id": "s13",
+   "id": "s10",
    "clip": "IMG_4186.MOV",
-   "start": 42.2,
-   "end": 45.43333333333333,
+   "start": 30.833333333333332,
+   "end": 34.06666666666667,
    "in": 0.3,
    "rate": 0.8,
    "role": "pan hadirin + banner"
   },
   {
-   "id": "s14",
+   "id": "s11",
    "clip": "IMG_4189.MOV",
-   "start": 45.43333333333333,
-   "end": 48.7,
+   "start": 34.06666666666667,
+   "end": 37.333333333333336,
    "in": 0.3,
    "rate": 1.0,
    "role": "semua hadirin"
   },
   {
-   "id": "s15",
+   "id": "s12",
    "clip": "IMG_4187.MOV",
-   "start": 48.7,
-   "end": 50.3,
+   "start": 37.333333333333336,
+   "end": 38.96666666666667,
    "in": 3.4,
    "rate": 0.75,
    "role": "bergambar beramai-ramai"
   },
   {
-   "id": "s16",
+   "id": "s13",
    "clip": "IMG_4188.MOV",
-   "start": 50.3,
-   "end": 53.56666666666667,
+   "start": 38.96666666666667,
+   "end": 42.2,
    "in": 0.3,
    "rate": 0.8,
    "role": "bergambar"
   },
   {
-   "id": "s17",
+   "id": "s14",
    "clip": "IMG_4202.MOV",
-   "start": 53.56666666666667,
-   "end": 58.43333333333333,
+   "start": 42.2,
+   "end": 48.7,
    "in": 2.3,
    "rate": 0.8,
    "role": "kompang"
   },
   {
-   "id": "s18",
-   "clip": "IMG_4207.MOV",
-   "start": 58.43333333333333,
-   "end": 63.3,
-   "in": 0.2,
-   "rate": 0.8,
-   "role": "kompang"
-  },
-  {
-   "id": "s19",
-   "clip": "IMG_4202.MOV",
-   "start": 63.3,
-   "end": 66.53333333333333,
-   "in": 14.2,
-   "rate": 0.8,
-   "role": "kompang"
-  },
-  {
-   "id": "s20",
-   "clip": "IMG_4207.MOV",
-   "start": 66.53333333333333,
-   "end": 69.8,
-   "in": 5.5,
-   "rate": 0.8,
-   "role": "kompang"
-  },
-  {
-   "id": "s21",
+   "id": "s15",
    "clip": "IMG_4210.MOV",
-   "start": 69.8,
-   "end": 73.03333333333333,
+   "start": 48.7,
+   "end": 51.93333333333333,
    "in": 0.2,
    "rate": 0.8,
    "role": "bikers bersama anak-anak"
   },
   {
-   "id": "s22",
+   "id": "s16",
    "clip": "IMG_4214.MOV",
-   "start": 73.03333333333333,
-   "end": 74.66666666666667,
+   "start": 51.93333333333333,
+   "end": 53.56666666666667,
    "in": 0.2,
    "rate": 0.75,
    "role": "barisan motosikal"
   },
   {
-   "id": "s23",
+   "id": "s17",
    "clip": "IMG_4217.MOV",
-   "start": 74.66666666666667,
-   "end": 76.26666666666667,
+   "start": 53.56666666666667,
+   "end": 55.166666666666664,
    "in": 3.6,
    "rate": 0.75,
    "role": "Harley"
   },
   {
-   "id": "s24",
+   "id": "s18",
    "clip": "IMG_4220.MOV",
-   "start": 76.26666666666667,
-   "end": 77.9,
-   "in": 0.1,
-   "rate": 0.75,
-   "role": "motosikal (sebelum kamera berpusing)"
-  },
-  {
-   "id": "s25",
-   "clip": "IMG_4220.MOV",
-   "start": 77.9,
-   "end": 79.53333333333333,
+   "start": 55.166666666666664,
+   "end": 56.8,
    "in": 5.4,
    "rate": 0.75,
-   "role": "motosikal merah-putih (selepas pusing)"
+   "role": "motosikal merah-putih"
   },
   {
-   "id": "s26",
+   "id": "s19",
    "clip": "IMG_4222.MOV",
-   "start": 79.53333333333333,
-   "end": 84.4,
+   "start": 56.8,
+   "end": 61.666666666666664,
    "in": 0.3,
    "rate": 0.75,
    "role": "motosikal bergerak"
   },
   {
-   "id": "s27",
+   "id": "s20",
    "clip": "IMG_4223.MOV",
-   "start": 84.4,
-   "end": 86.03333333333333,
+   "start": 61.666666666666664,
+   "end": 63.3,
    "in": 3.0,
    "rate": 0.75,
    "role": "kenderaan sokongan"
   },
   {
-   "id": "s28",
+   "id": "s21",
    "clip": "IMG_4224.MOV",
-   "start": 86.03333333333333,
-   "end": 89.26666666666667,
+   "start": 63.3,
+   "end": 66.53333333333333,
    "in": 1.0,
    "rate": 0.75,
    "role": "kenderaan sokongan rasmi lalu"
   },
   {
-   "id": "s29",
+   "id": "s22",
    "clip": "IMG_4225.MOV",
-   "start": 89.26666666666667,
-   "end": 95.76666666666667,
-   "in": 7.0,
-   "rate": 0.8,
-   "role": "bikers keluar pagar"
-  },
-  {
-   "id": "s30",
-   "clip": "IMG_4225.MOV",
-   "start": 95.76666666666667,
-   "end": 105.5,
-   "in": 24.0,
+   "start": 66.53333333333333,
+   "end": 82.76666666666667,
+   "in": 18.0,
    "rate": 0.8,
    "role": "bikers keluar pagar + TERIMA KASIH, fade ke hitam"
   }

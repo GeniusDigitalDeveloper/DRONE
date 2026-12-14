@@ -1,7 +1,7 @@
 # Kekasihku — RMC Monsoon Ride 2026 × Permata Camar (video drone + rakaman)
 
-**Output:** 9:16 menegak, 4K 2160×3840, 30 fps, 1:45.5 · **Status:** PREVIEW (1080×1920) — menunggu kelulusan ustaz untuk render 4K.
-**Lagu:** Rahmat — *Kekasihku*, mula 1:11.0 (sejurus sebelum lirik "Di sisi terlenalah setia", vokal 1:12.3) hingga 2:56.5 (fade selepas "...kekal berpanjangan", korus kedua). Fade in 1.2 s, fade out 4.5 s, -14 LUFS.
+**Output:** 9:16 menegak, 4K 2160×3840, 30 fps, 1:22.8 · **Status:** PREVIEW (1080×1920) — menunggu kelulusan ustaz untuk render 4K.
+**Lagu:** Rahmat — *Kekasihku*, mula 1:11.0 (sejurus sebelum lirik "Di sisi terlenalah setia", vokal 1:12.3) hingga 2:33.8 (fade di hujung instrumental, sebelum korus kedua). Fade in 1.2 s, fade out 6 s, -14 LUFS.
 
 ## Struktur (cut atas beat, 73.9 BPM)
 
@@ -9,14 +9,16 @@ Disusun ikut **masa rakaman sebenar** (metadata kamera):
 
 | Masa video | Babak | Klip (masa rakaman) |
 |---|---|---|
-| 0:00–0:13 | Pembuka + bikers tiba | Drone M0123 + tajuk, IMG_4158 (09:04), drone statik D0114 atas biker (09:51) |
-| 0:13–0:43 | Ucapan | IMG_4178–4181 (10:26) |
-| 0:43–0:55 | Bergambar | IMG_4186–4189 (10:29) |
-| 0:55–1:11 | Kompang | IMG_4202, 4207 (10:33–10:35) |
-| 1:11–1:29 | Bikers bersiap balik | IMG_4210–4224 (10:40–10:44) |
-| 1:29–1:45 | Keluar pagar (paling akhir) | IMG_4225 (10:47) + "TERIMA KASIH", fade ke hitam |
+| 0:00–0:13 | Pembuka + bikers tiba | Drone M0123 + tajuk, IMG_4158 (09:04), 3 bahagian statik berlainan D0114 atas biker (09:51) |
+| 0:13–0:31 | Ucapan | IMG_4178, **IMG_4180 satu shot berterusan**, IMG_4181, IMG_4179 (10:26) |
+| 0:31–0:42 | Bergambar | IMG_4186–4189 (10:29) |
+| 0:42–0:49 | Kompang (sekali sahaja) | IMG_4202 (10:33) |
+| 0:49–1:07 | Bikers bersiap balik | IMG_4210–4224 (10:40–10:44) |
+| 1:07–1:23 | Keluar pagar (paling akhir) | IMG_4225 satu shot (10:47) + "TERIMA KASIH", fade ke hitam |
 
-Senarai shot penuh: [`edl.json`](edl.json) (dijana oleh [`edl_src.py`](edl_src.py)). Klip yang tak digunakan (atas permintaan ustaz): IMG_4209; drone laut/pantai/jalan (D0111, D0112, M0121, M0122); drone pan ke tepi/senget dan drone kawasan dewan (M0118, M0119, M0120, M0124, M0125, D0113). Bahagian kamera berpusing/pan laju dikesan automatik (`scripts/motion_scan.py`) dan dielakkan.
+Setiap klip telefon digunakan **sekali sahaja** — tiada shot berulang.
+
+Senarai shot penuh: [`edl.json`](edl.json) (dijana oleh [`edl_src.py`](edl_src.py)). Klip yang tak digunakan (atas permintaan ustaz): IMG_4209; IMG_4207 (kompang kedua); drone laut/pantai/jalan (D0111, D0112, M0121, M0122); drone pan ke tepi/senget dan drone kawasan dewan (M0118, M0119, M0120, M0124, M0125, D0113). Bahagian kamera berpusing/pan laju dikesan automatik (`scripts/motion_scan.py`) dan dielakkan.
 
 ## Warna — cinematic
 
