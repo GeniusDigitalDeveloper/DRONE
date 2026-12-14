@@ -32,18 +32,25 @@ with open(f"{gdir}/list.txt", "w") as f:
     for s in edl["shots"]: f.write(f"file '{s['id']}.mp4'\n")
 
 dur = edl["shots"][-1]["end"]; mu = edl["music"]
-def esc(t): return t.replace(":", r"\:").replace("'", r"\'")
-def text(t, size, y, a, b, fade=0.7):
-    al = f"if(lt(t,{a}),0,if(lt(t,{a+fade}),(t-{a})/{fade},if(lt(t,{b-fade}),1,if(lt(t,{b}),({b}-t)/{fade},0))))"
-    sh = max(2, round(H * 0.0012))
-    return (f"drawtext=fontfile={FONT}:text='{esc(t)}':fontsize={round(H*size)}:fontcolor={AQUA}:"
-            f"x=(w-text_w)/2:y={y}:alpha='{al}':shadowcolor=black@0.55:shadowx={sh}:shadowy={sh}:borderw={sh}:bordercolor=black@0.35")
+# Tajuk gaya bikers (permintaan ustaz: tak formal, warna gempak): Metal Mania + gradien api, outline hitam.
+sys.path.insert(0, "scripts"); from title_png import render as title_img
+from PIL import Image
+TFONT, SFONT = "assets/fonts/MetalMania-Regular.ttf", "assets/fonts/BebasNeue-Regular.ttf"
+tin = []
+for k, ti in enumerate(edl["titles"]):
+    lines = [title_img(TFONT, ln, 220) for ln in ti["text"].split("|")]
+    main = Image.new("RGBA", (max(l.width for l in lines), sum(l.height for l in lines) - 60 * (len(lines) - 1)), (0, 0, 0, 0)); y = 0
+    for l in lines: main.alpha_composite(l, ((main.width - l.width) // 2, y)); y += l.height - 60
+    if ti["sub"]:
+        sub = title_img(SFONT, ti["sub"].upper(), 120, grad=((255, 255, 255), (255, 238, 210), (255, 196, 110)))
+        Wd = max(main.width, sub.width); c = Image.new("RGBA", (Wd, main.height + sub.height - 30), (0, 0, 0, 0))
+        c.alpha_composite(main, ((Wd - main.width) // 2, 0)); c.alpha_composite(sub, ((Wd - sub.width) // 2, main.height - 30)); main = c
+    tw = round(W * 0.88); th = round(main.height * tw / main.width)
+    if th > H * 0.24: th = round(H * 0.24); tw = round(main.width * th / main.height)
+    main.resize((tw, th), Image.LANCZOS).save(f"work/title{k}_{tag}.png"); tin.append((f"work/title{k}_{tag}.png", ti))
 vf = [f"format=yuv420p", "vignette=angle=PI/5.5", f"noise=c0s={5 if final else 4}:c0f=t"]
-for ti in edl["titles"]:
-    vf.append(text(ti["text"], 0.030, f"h*0.30", ti["start"], ti["end"]))
-    if ti["sub"]: vf.append(text(ti["sub"], 0.0195, f"h*0.30+{round(H*0.046)}", ti["start"] + 0.25, ti["end"]))
 if not final:
-    vf.append(f"drawtext=fontfile={FONT}:text='PREVIEW':fontsize={round(H*0.022)}:fontcolor={AQUA}@0.55:x=w-text_w-{round(W*0.05)}:y={round(H*0.04)}")
+    vf.append(f"drawtext=fontfile={FONT}:text='PREVIEW':fontsize={round(H*0.022)}:fontcolor=white@0.5:x=w-text_w-{round(W*0.05)}:y={round(H*0.04)}")
 vf.append(f"fade=t=in:st=0:d=0.8,fade=t=out:st={dur-1.6:.2f}:d=1.6")
 af = (f"atrim=start={mu['song_in']}:duration={dur},asetpts=PTS-STARTPTS,"
       f"afade=t=in:st=0:d={mu['fade_in']}:curve=qsin,afade=t=out:st={dur-mu['fade_out']:.2f}:d={mu['fade_out']}:curve=qsin")
@@ -56,8 +63,15 @@ af += (f",loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j
 out = f"renders/kekasihku_4K_{tag}.mp4" if final else f"renders/preview_{tag}.mp4"
 venc = (["-c:v", "libx264", "-preset", "slow", "-crf", "16", "-profile:v", "high", "-level:v", "5.2", "-x264-params", "aq-mode=3"]
         if final else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "22"])
-run(["ffmpeg", "-v", "error", "-stats", "-y", "-f", "concat", "-safe", "0", "-i", f"{gdir}/list.txt", "-i", mu["src"],
-     "-filter_complex", f"[0:v]{','.join(vf)}[v];[1:a]{af}[a]", "-map", "[v]", "-map", "[a]",
+fc = f"[0:v]{','.join(vf)}[v0];[1:a]{af}[a]"; ins = []
+for k, (png, ti) in enumerate(tin):
+    a0, b0 = ti["start"], ti["end"]; ins += ["-loop", "1", "-framerate", str(fps), "-t", f"{dur:.3f}", "-i", png]
+    fc += (f";[{k+2}:v]format=rgba,scale=w='iw*(1+0.35*pow(clip(1-(t-{a0})/0.4,0,1),2))':h=-1:eval=frame,"
+           f"fade=t=in:st={a0}:d=0.3:alpha=1,fade=t=out:st={b0-0.5:.2f}:d=0.5:alpha=1[t{k}];"
+           f"[v{k}][t{k}]overlay=x=(W-w)/2:y=H*0.27-h/2:eval=frame:enable='between(t,{a0},{b0})'[v{k+1}]")
+fc += f";[v{len(tin)}]null[v]"
+run(["ffmpeg", "-v", "error", "-stats", "-y", "-f", "concat", "-safe", "0", "-i", f"{gdir}/list.txt", "-i", mu["src"], *ins,
+     "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
      *venc, "-pix_fmt", "yuv420p", "-r", str(fps), "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
      "-c:a", "aac", "-b:a", "320k", "-t", f"{dur:.3f}", "-movflags", "+faststart", out])
 print("OK", out)

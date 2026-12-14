@@ -1,19 +1,19 @@
 # Kekasihku — RMC Monsoon Ride 2026 × Permata Camar (video drone + rakaman)
 
-**Output:** 9:16 menegak, 4K 2160×3840, 30 fps, 79.5 s · **Status:** PREVIEW (1080×1920) — menunggu kelulusan ustaz untuk render 4K.
-**Lagu:** Rahmat — *Kekasihku*, mula 1:11.0 (sejurus sebelum lirik "Di sisi terlenalah setia", vokal 1:12.3) hingga 2:30.6 (sebelum korus kedua). Fade in 1.2 s, fade out 4.5 s, -14 LUFS.
+**Output:** 9:16 menegak, 4K 2160×3840, 30 fps, 63.3 s · **Status:** PREVIEW (1080×1920) — menunggu kelulusan ustaz untuk render 4K.
+**Lagu:** Rahmat — *Kekasihku*, mula 1:11.0 (sejurus sebelum lirik "Di sisi terlenalah setia", vokal 1:12.3) hingga 2:14.3 (instrumental selepas "Kekasih hati"). Fade in 1.2 s, fade out 4.5 s, -14 LUFS.
 
 ## Struktur (cut atas beat, 73.9 BPM)
 
 | Masa | Babak | Isi |
 |---|---|---|
-| 0:00–0:21 | Drone aesthetic | Drone dongak ke teluk & laut → pantai → kilauan laut → ombak → kampung → approach dewan + tajuk |
-| 0:21–0:42 | Bikers tiba | Motosikal, drone ikut bikers (D0114 dipecah 3 bahagian tenang, bahagian berpusing laju dibuang), kenderaan sokongan |
-| 0:42–1:01 | Majlis | Ucapan, hadirin, anak-anak, bergambar beramai-ramai |
-| 1:01–1:07 | Drone | Push-in bumbung, orbit dewan, pull-back |
-| 1:07–1:20 | Penutup | Kompang → bikers keluar pagar, fade ke hitam ("Terima kasih") |
+| 0:00–0:05 | Pembuka | Drone approach dewan + tajuk "RMC MONSOON RIDE 2026" (shot laut/pantai/jalan dibuang atas permintaan ustaz) |
+| 0:05–0:26 | Bikers tiba | Motosikal, drone statik atas biker (D0114 — hanya bahagian hover, bahagian gimbal naik-turun & berpusing dibuang), kenderaan sokongan |
+| 0:26–0:44 | Majlis | Ucapan, hadirin, anak-anak, bergambar beramai-ramai |
+| 0:44–0:50 | Drone | Push-in bumbung, orbit dewan, pandangan luas statik |
+| 0:50–1:03 | Penutup | Kompang → bikers keluar pagar + "TERIMA KASIH", fade ke hitam |
 
-Senarai shot penuh: [`edl.json`](edl.json) (dijana oleh [`edl_src.py`](edl_src.py)). Semua 31 klip video digunakan kecuali IMG_4209 (dibuang atas permintaan). Bahagian kamera berpusing/pan laju dikesan automatik (`scripts/motion_scan.py`) dan dielakkan.
+Senarai shot penuh: [`edl.json`](edl.json) (dijana oleh [`edl_src.py`](edl_src.py)). Klip yang tak digunakan (atas permintaan ustaz): IMG_4209, dan drone laut/pantai/jalan (D0111, D0112, M0118, M0119, M0121, M0122). Bahagian kamera berpusing/pan laju dikesan automatik (`scripts/motion_scan.py`) dan dielakkan.
 
 ## Warna — cinematic
 
@@ -22,7 +22,7 @@ Footage: drone DJI 2.7K 10-bit tegak (Rec.709 Normal) + iPhone 1080p tegak. Seti
 2. **Look cinematic** ([`assets/lut/cinematic.cube`](assets/lut/cinematic.cube)) — kontras filmik toe/shoulder, vibrance terkawal (bumbung merah tak terlebih tepu), hijau neon dikalemkan, shadow teal halus + highlight hangat.
 3. Grading dalam RGB 16-bit, upscale lanczos ke 4K + CAS sharpen, vignette lembut, grain filem.
 
-Teks: Poppins Bold, biru air `#4FC3F7` (ikut gaya tetap ustaz).
+Teks: **pengecualian khas ustaz untuk video ini** — tajuk gaya geng bikers, bukan Poppins biru: Metal Mania (gradien api kuning→oren→merah, outline hitam, animasi hentak masuk) + sari kata Bebas Neue. Dijana sebagai PNG oleh `scripts/title_png.py`.
 
 ## Bina semula
 
