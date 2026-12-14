@@ -27,7 +27,7 @@ Footage: drone DJI 2.7K 10-bit tegak (Rec.709 Normal) + iPhone 1080p tegak. Seti
 2. **Look cinematic** ([`assets/lut/cinematic.cube`](assets/lut/cinematic.cube)) — kontras filmik toe/shoulder, vibrance terkawal (bumbung merah tak terlebih tepu), hijau neon dikalemkan, shadow teal halus + highlight hangat.
 3. Grading dalam RGB 16-bit, upscale lanczos ke 4K + CAS sharpen, vignette lembut, grain filem.
 
-Teks: **pengecualian khas ustaz untuk video ini** — tajuk gaya geng bikers, bukan Poppins biru: Metal Mania (gradien api kuning→oren→merah, outline hitam, animasi hentak masuk) + sari kata Bebas Neue. Dijana sebagai PNG oleh `scripts/title_png.py`.
+Teks: **pengecualian khas ustaz untuk video ini** — tajuk gaya geng bikers, bukan Poppins biru: Anton tebal (dipilih supaya ejaan MONSOON jelas dibaca; gradien api kuning→oren→merah, outline hitam, animasi hentak masuk) + sari kata Bebas Neue. Dijana sebagai PNG oleh `scripts/title_png.py`.
 
 ## Bina semula
 
