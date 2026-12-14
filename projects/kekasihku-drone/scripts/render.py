@@ -38,15 +38,15 @@ with open(f"{gdir}/list.txt", "w") as f:
     for s in edl["shots"]: f.write(f"file '{s['id']}.mp4'\n")
 
 dur = edl["shots"][-1]["end"]; mu = edl["music"]
-# Tajuk gaya bikers (permintaan ustaz: tak formal, warna gempak): Anton tebal (jelas dibaca) + gradien api, outline hitam.
+# Tajuk gaya bikers (permintaan ustaz: tak formal, warna gempak): Metal Mania + gradien api, outline hitam.
 sys.path.insert(0, "scripts"); from title_png import render as title_img
 from PIL import Image
-TFONT, SFONT = "assets/fonts/Anton-Regular.ttf", "assets/fonts/BebasNeue-Regular.ttf"
+TFONT, SFONT = "assets/fonts/MetalMania-Regular.ttf", "assets/fonts/BebasNeue-Regular.ttf"
 tin = []
 for k, ti in enumerate(edl["titles"]):
-    lines = [title_img(TFONT, ln, 220, stroke=14) for ln in ti["text"].split("|")]
-    main = Image.new("RGBA", (max(l.width for l in lines), sum(l.height for l in lines) - 40 * (len(lines) - 1)), (0, 0, 0, 0)); y = 0
-    for l in lines: main.alpha_composite(l, ((main.width - l.width) // 2, y)); y += l.height - 40
+    lines = [title_img(TFONT, ln, 220) for ln in ti["text"].split("|")]
+    main = Image.new("RGBA", (max(l.width for l in lines), sum(l.height for l in lines) - 60 * (len(lines) - 1)), (0, 0, 0, 0)); y = 0
+    for l in lines: main.alpha_composite(l, ((main.width - l.width) // 2, y)); y += l.height - 60
     if ti["sub"]:
         sub = title_img(SFONT, ti["sub"].upper(), 120, grad=((255, 255, 255), (255, 238, 210), (255, 196, 110)))
         Wd = max(main.width, sub.width); c = Image.new("RGBA", (Wd, main.height + sub.height - 30), (0, 0, 0, 0))
