@@ -1,6 +1,6 @@
 # Kekasihku — RMC Monsoon Ride 2026 × Permata Camar (video drone + rakaman)
 
-**Output:** 9:16 menegak, 4K 2160×3840, 30 fps, 1:22.8 · **Status:** PREVIEW (1080×1920) — menunggu kelulusan ustaz untuk render 4K.
+**Output:** 9:16 menegak, 4K 2160×3840, 30 fps, 1:22.8 · **Status:** siap — versi akhir 1080×1920 60fps (`renders/kekasihku_1080x1920_60fps.mp4`, ~32 Mbps).
 **Lagu:** Rahmat — *Kekasihku*, mula 1:11.0 (sejurus sebelum lirik "Di sisi terlenalah setia", vokal 1:12.3) hingga 2:33.8 (fade di hujung instrumental, sebelum korus kedua). Fade in 1.2 s, fade out 6 s, -14 LUFS.
 
 ## Struktur (cut atas beat, 73.9 BPM)

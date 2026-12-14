@@ -67,7 +67,8 @@ j = json.loads(meas[meas.rfind("{"):meas.rfind("}") + 1])
 af += (f",loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:"
        f"measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,aresample=48000")
 out = (f"renders/kekasihku_4K_{tag}.mp4" if W >= 2160 else f"renders/kekasihku_{tag}.mp4") if final else f"renders/preview_{tag}.mp4"
-venc = (["-c:v", "libx264", "-preset", "slow", "-crf", "16", "-profile:v", "high", "-level:v", "5.2" if W >= 2160 else "4.2", "-x264-params", "aq-mode=3"]
+venc = (["-c:v", "libx264", "-preset", "slow", "-crf", "16" if W >= 2160 else "17", "-profile:v", "high", "-level:v", "5.2" if W >= 2160 else "4.2",
+         "-maxrate", "100M" if W >= 2160 else "32M", "-bufsize", "200M" if W >= 2160 else "64M", "-x264-params", "aq-mode=3"]
         if final else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "22"])
 fc = f"[0:v]{','.join(vf)}[v0];[1:a]{af}[a]"; ins = []
 for k, (png, ti) in enumerate(tin):
