@@ -40,4 +40,7 @@ python3 scripts/measure.py                      # ukur exposure/WB -> work/stats
 python3 scripts/grade.py                        # LUT per-shot (perlu work/stats.json)
 python3 scripts/render.py --preview             # renders/preview_1080x1920.mp4
 python3 scripts/render.py --final               # renders/kekasihku_4K_2160x3840.mp4
+# Versi 1080p 60fps (diminta ustaz): shot diproses semula pada 60fps dari footage asal 50/60fps
+python3 scripts/prep_shots.py footage/raw --fps 60
+python3 scripts/render.py --final --size 1080x1920 --fps 60   # renders/kekasihku_1080x1920_60fps.mp4
 ```

@@ -2,14 +2,20 @@
 """Render video akhir.
   python3 scripts/render.py --preview   -> renders/preview_1080x1920.mp4 (watermark PREVIEW)
   python3 scripts/render.py --final     -> renders/kekasihku_4K_2160x3840.mp4
+  python3 scripts/render.py --final --size 1080x1920 --fps 60 -> renders/kekasihku_1080x1920_60fps.mp4
+  (--fps selain edl perlu: python3 scripts/prep_shots.py footage/raw --fps 60)
 Langkah: setiap shot di-scale (lanczos) -> RGB 16-bit -> LUT grade per-shot (work/lut) -> 10-bit;
 kemudian himpun (cut atas beat), vignette, grain filem, tajuk Poppins Bold biru air, fade, lagu."""
 import json, subprocess, sys, os
 from concurrent.futures import ThreadPoolExecutor
 final = "--final" in sys.argv
 edl = json.load(open("edl.json")); fps = edl["fps"]
+def opt(k): return sys.argv[sys.argv.index(k) + 1] if k in sys.argv else None
+if opt("--fps"): fps = int(opt("--fps"))
 W, H = (edl["width"], edl["height"]) if final else (1080, 1920)
-tag = f"{W}x{H}"; gdir = f"work/graded_{tag}"; os.makedirs(gdir, exist_ok=True); os.makedirs("renders", exist_ok=True)
+if opt("--size"): W, H = map(int, opt("--size").split("x"))
+sdir = "work/shots" if fps == edl["fps"] else f"work/shots_{fps}fps"
+tag = f"{W}x{H}" + ("" if fps == edl["fps"] else f"_{fps}fps"); gdir = f"work/graded_{tag}"; os.makedirs(gdir, exist_ok=True); os.makedirs("renders", exist_ok=True)
 FONT = "assets/fonts/Poppins-Bold.ttf"; AQUA = "0x4FC3F7"
 def run(cmd): subprocess.run(cmd, check=True)
 
@@ -20,7 +26,7 @@ def grade(s):
           f"lut3d=work/lut/{s['id']}.cube:interp=tetrahedral,"
           + ("cas=strength=0.35," if final else "") +
           "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p10le")
-    run(["ffmpeg", "-v", "error", "-y", "-i", f"work/shots/{s['id']}.mp4", "-vf", vf, "-an",
+    run(["ffmpeg", "-v", "error", "-y", "-i", f"{sdir}/{s['id']}.mp4", "-vf", vf, "-an",
          "-c:v", "libx264", "-preset", "veryfast" if final else "ultrafast", "-crf", "8" if final else "14",
          "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", out])
     return out
@@ -60,8 +66,8 @@ meas = subprocess.run(["ffmpeg", "-hide_banner", "-i", mu["src"], "-af", af + ",
 j = json.loads(meas[meas.rfind("{"):meas.rfind("}") + 1])
 af += (f",loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:"
        f"measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,aresample=48000")
-out = f"renders/kekasihku_4K_{tag}.mp4" if final else f"renders/preview_{tag}.mp4"
-venc = (["-c:v", "libx264", "-preset", "slow", "-crf", "16", "-profile:v", "high", "-level:v", "5.2", "-x264-params", "aq-mode=3"]
+out = (f"renders/kekasihku_4K_{tag}.mp4" if W >= 2160 else f"renders/kekasihku_{tag}.mp4") if final else f"renders/preview_{tag}.mp4"
+venc = (["-c:v", "libx264", "-preset", "slow", "-crf", "16", "-profile:v", "high", "-level:v", "5.2" if W >= 2160 else "4.2", "-x264-params", "aq-mode=3"]
         if final else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "22"])
 fc = f"[0:v]{','.join(vf)}[v0];[1:a]{af}[a]"; ins = []
 for k, (png, ti) in enumerate(tin):
